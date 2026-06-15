@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pizza by Mom - 40 Homemade Vegetarian Recipes</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Google Fonts: Merriweather (Serif) & Plus Jakarta Sans (Sans-serif) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Merriweather', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              terracotta: '#C2410C', // Deep Tomato Clay
+              terracottaHover: '#9A3412',
+              sage: '#15803D',       // Basil/Green
+              sageHover: '#166534',
+              mozzarella: '#FFFBEB',  // Off-white cream
+              stone: '#1C1917',      // Woodfired charcoal
+              crust: '#EAB308',      // Honey golden crust
+            }
+          },
+          screens: {
+            'xs': '475px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Smooth Scroll Behavior */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* Active Tag Highlighting style */
+    .active-tag {
+      background-color: #C2410C !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Hero Image Slider Transitions */
+    .hero-slide {
+      opacity: 0;
+      transition: opacity 0.8s ease-in-out;
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+    
+    .hero-slide.active-slide {
+      opacity: 1;
+      z-index: 10;
+      pointer-events: auto;
+    }
+
+    /* Print Stylesheet */
+    @media print {
+      body {
+        background-color: #ffffff;
+        color: #000000;
+        font-family: serif;
+      }
+      header, footer, .no-print, button, .cook-mode-panel, #pantry-section, #announcement-bar {
+        display: none !important;
+      }
+      .print-container {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#FAFAF9] text-brand-stone font-sans antialiased selection:bg-brand-terracotta/20 selection:text-brand-terracotta">
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div id="announcement-bar" class="bg-brand-terracotta text-white text-xs md:text-sm py-2 px-4 text-center font-semibold tracking-wide">
+    🍕 Mom's Sunday Pizza Club: Master our 72-Hour Sourdough Crust & White Garlic Sauce!
+  </div>
+
+  <!-- NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <div class="flex items-center gap-2 cursor-pointer" onclick="navigateTo('home')">
+          <div class="w-10 h-10 md:w-12 md:h-12 bg-brand-terracotta rounded-full flex items-center justify-center text-white text-xl md:text-2xl shadow-md transform hover:rotate-12 transition-transform duration-300">
+            🍕
+          </div>
+          <div>
+            <h1 class="font-serif text-lg md:text-2xl font-black text-brand-terracotta leading-tight">Pizza by Mom</h1>
+            <p class="text-[10px] md:text-xs text-brand-sage uppercase tracking-widest font-extrabold">Vegetarian Kitchen</p>
+          </div>
+        </div>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-semibold text-stone-700">
+          <button onclick="navigateTo('home')" class="hover:text-brand-terracotta transition-colors py-2">Home</button>
+          
+          <!-- Dropdown/Jump Menu for Recipes Categories -->
+          <div class="relative group py-2">
+            <button class="hover:text-brand-terracotta transition-colors flex items-center gap-1.5 focus:outline-none">
+              Recipes <i class="fa-solid fa-chevron-down text-xs"></i>
+            </button>
+            <div class="absolute top-full left-0 w-56 bg-white border border-stone-200 rounded-xl shadow-lg py-2 mt-1 opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto transition-all duration-200 z-50">
+              <button onclick="navigateTo('home'); scrollToSection('recipes-section'); filterRecipes('all');" class="w-full text-left px-4 py-2 text-sm hover:bg-brand-mozzarella hover:text-brand-terracotta transition-colors">🍕 All Recipes (40)</button>
+              <button onclick="navigateTo('home'); scrollToSection('recipes-section'); filterRecipes('classics');" class="w-full text-left px-4 py-2 text-sm hover:bg-brand-mozzarella hover:text-brand-terracotta transition-colors">🍅 Classics</button>
+              <button onclick="navigateTo('home'); scrollToSection('recipes-section'); filterRecipes('easy');" class="w-full text-left px-4 py-2 text-sm hover:bg-brand-mozzarella hover:text-brand-terracotta transition-colors">⏱️ Quick & Easy</button>
+              <button onclick="navigateTo('home'); scrollToSection('recipes-section'); filterRecipes('gourmet');" class="w-full text-left px-4 py-2 text-sm hover:bg-brand-mozzarella hover:text-brand-terracotta transition-colors">🧀 Gourmet & Creative</button>
+              <button onclick="navigateTo('home'); scrollToSection('recipes-section'); filterRecipes('sauces');" class="w-full text-left px-4 py-2 text-sm hover:bg-brand-mozzarella hover:text-brand-terracotta transition-colors">🍃 Doughs & Sauces</button>
+            </div>
+          </div>
+
+          <button onclick="openDoughCalculator()" class="hover:text-brand-terracotta transition-colors py-2 flex items-center gap-1.5 text-brand-sage">
+            <i class="fa-solid fa-calculator"></i> Dough Calculator
+          </button>
+          <button onclick="navigateTo('about')" class="hover:text-brand-terracotta transition-colors py-2">About Mom</button>
+          <button onclick="navigateTo('contact-page')" class="hover:text-brand-terracotta transition-colors py-2">Contact</button>
+        </nav>
+
+        <!-- Search Bar and Action Button / Mobile Hamburger -->
+        <div class="flex items-center gap-3">
+          <!-- Small Instant Search (Desktop) -->
+          <div class="relative hidden sm:block">
+            <input 
+              id="search-input" 
+              type="text" 
+              placeholder="Search 40 recipes..." 
+              oninput="handleSearch(this.value)"
+              class="w-40 lg:w-56 pl-9 pr-4 py-2 text-sm bg-stone-100 focus:bg-white rounded-full border border-stone-200 focus:outline-none focus:ring-2 focus:ring-brand-terracotta transition-all"
+            >
+            <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+          </div>
+          
+          <button 
+            onclick="scrollToSection('recipes-section')"
+            class="hidden xs:flex bg-brand-terracotta hover:bg-brand-terracottaHover text-white px-4 py-2 rounded-full text-xs md:text-sm font-bold shadow-md transition-all transform active:scale-95 items-center gap-1.5"
+          >
+            Cook Now <i class="fa-solid fa-utensils"></i>
+          </button>
+
+          <!-- Mobile Hamburger Toggle Button -->
+          <button 
+            onclick="toggleMobileMenu(true)" 
+            class="md:hidden text-brand-stone hover:text-brand-terracotta p-2 focus:outline-none transition-colors"
+            aria-label="Open Menu"
+          >
+            <i class="fa-solid fa-bars text-xl"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE SLIDE-OUT MENU DRAWER OVERLAY -->
+  <div 
+    id="mobile-menu-drawer" 
+    class="fixed inset-0 z-50 bg-stone-900/60 backdrop-blur-sm transition-opacity duration-300 opacity-0 pointer-events-none no-print"
+    onclick="toggleMobileMenu(false)"
+  >
+    <!-- Drawer Container -->
+    <div 
+      id="mobile-drawer-content" 
+      class="absolute top-0 right-0 w-4/5 max-w-xs h-full bg-white shadow-2xl p-6 flex flex-col justify-between transform translate-x-full transition-transform duration-300"
+      onclick="event.stopPropagation()"
+    >
+      <div>
+        <!-- Close button & Logo -->
+        <div class="flex items-center justify-between pb-6 border-b border-stone-200">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 bg-brand-terracotta rounded-full flex items-center justify-center text-white text-base">
+              🍕
+            </div>
+            <span class="font-serif font-black text-brand-terracotta text-lg">Pizza by Mom</span>
+          </div>
+          <button onclick="toggleMobileMenu(false)" class="text-stone-500 hover:text-stone-800 p-2 focus:outline-none" aria-label="Close Menu">
+            <i class="fa-solid fa-xmark text-xl"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Search Bar -->
+        <div class="mt-4 relative">
+          <input 
+            id="search-input-mobile" 
+            type="text" 
+            placeholder="Search recipes..." 
+            oninput="handleSearchMobile(this.value)"
+            class="w-full pl-9 pr-4 py-2 text-sm bg-stone-100 rounded-full border border-stone-200 focus:outline-none"
+          >
+          <i class="fa-solid fa-search absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 text-xs"></i>
+        </div>
+
+        <!-- Mobile Links Navigation -->
+        <nav class="flex flex-col gap-3 pt-6 text-sm font-bold text-stone-700">
+          <button onclick="mobileNav('home')" class="text-left py-2 hover:text-brand-terracotta flex items-center gap-3">
+            <i class="fa-solid fa-house text-stone-400 w-5"></i> Home
+          </button>
+          <button onclick="mobileNav('all-recipes')" class="text-left py-2 hover:text-brand-terracotta flex items-center gap-3">
+            <i class="fa-solid fa-pizza-slice text-stone-400 w-5"></i> All Recipes (40)
+          </button>
+          <button onclick="mobileNav('classics')" class="text-left py-2 pl-8 hover:text-brand-terracotta flex items-center gap-2 font-medium text-stone-500">
+            🍅 Classics
+          </button>
+          <button onclick="mobileNav('easy')" class="text-left py-2 pl-8 hover:text-brand-terracotta flex items-center gap-2 font-medium text-stone-500">
+            ⏱️ Quick & Easy
+          </button>
+          <button onclick="mobileNav('gourmet')" class="text-left py-2 pl-8 hover:text-brand-terracotta flex items-center gap-2 font-medium text-stone-500">
+            🧀 Gourmet & Creative
+          </button>
+          <button onclick="mobileNav('sauces')" class="text-left py-2 pl-8 hover:text-brand-terracotta flex items-center gap-2 font-medium text-stone-500">
+            🍃 Doughs & Sauces
+          </button>
+          <button onclick="mobileNav('calculator')" class="text-left py-2 text-brand-sage hover:text-brand-sageHover flex items-center gap-3">
+            <i class="fa-solid fa-calculator w-5"></i> Dough Calculator
+          </button>
+          <button onclick="mobileNav('about')" class="text-left py-2 hover:text-brand-terracotta flex items-center gap-3">
+            <i class="fa-solid fa-circle-info text-stone-400 w-5"></i> About Mom
+          </button>
+          <button onclick="mobileNav('contact')" class="text-left py-2 hover:text-brand-terracotta flex items-center gap-3">
+            <i class="fa-solid fa-envelope text-stone-400 w-5"></i> Contact Kitchen
+          </button>
+        </nav>
+      </div>
+
+      <!-- Mobile Menu Footer -->
+      <div class="border-t border-stone-100 pt-6">
+        <p class="text-xs text-stone-400 mb-1">© 2026 Pizza by Mom</p>
+        <p class="text-[10px] text-brand-sage uppercase tracking-widest font-extrabold">Vegetarian Kitchen</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP ROUTER CONTAINER -->
+  <main id="main-content">
+
+    <!-- PAGE: HOMEPAGE -->
+    <div id="page-home" class="transition-opacity duration-300">
+      
+      <!-- HERO SECTION -->
+      <section class="relative bg-brand-mozzarella py-12 md:py-20 overflow-hidden border-b border-brand-terracotta/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Hero Left -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 bg-amber-100 text-brand-terracotta rounded-full text-xs font-bold uppercase tracking-wider">
+                <i class="fa-solid fa-heart text-brand-terracotta"></i> 40 Authentic Pizza Recipes
+              </span>
+              <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-black text-brand-stone leading-tight">
+                Gourmet Pizzas, <br><span class="text-brand-terracotta">Baked with Love.</span>
+              </h2>
+              <p class="text-base sm:text-lg text-stone-600 max-w-xl mx-auto lg:mx-0">
+                Explore our fully structured database of 40 home-perfected vegetarian pizzas, artisanal doughs, and premium homemade sauces. Zero meat, infinite flavor!
+              </p>
+              
+              <!-- CTAs -->
+              <div class="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start pt-2 max-w-md mx-auto lg:mx-0">
+                <button 
+                  onclick="scrollToSection('recipes-section')" 
+                  class="bg-brand-terracotta hover:bg-brand-terracottaHover text-white px-8 py-3.5 rounded-full font-bold shadow-lg transition-all text-center"
+                >
+                  Browse 40 Recipes
+                </button>
+                <button 
+                  onclick="openDoughCalculator()" 
+                  class="bg-brand-sage hover:bg-brand-sageHover text-white px-8 py-3.5 rounded-full font-bold shadow-lg transition-all text-center flex items-center justify-center gap-2"
+                >
+                  <i class="fa-solid fa-calculator"></i> Dough Calculator
+                </button>
+              </div>
+
+              <!-- Quick Statistics -->
+              <div class="grid grid-cols-3 gap-4 pt-6 max-w-sm mx-auto lg:mx-0 border-t border-stone-200">
+                <div>
+                  <p class="font-serif text-2xl font-bold text-brand-terracotta">40</p>
+                  <p class="text-xs text-stone-500 uppercase font-bold tracking-wider">Perfected Recipes</p>
+                </div>
+                <div>
+                  <p class="font-serif text-2xl font-bold text-brand-sage">100%</p>
+                  <p class="text-xs text-stone-500 uppercase font-bold tracking-wider">Vegetarian</p>
+                </div>
+                <div>
+                  <p class="font-serif text-2xl font-bold text-brand-crust">4.9★</p>
+                  <p class="text-xs text-stone-500 uppercase font-bold tracking-wider">Avg User Rating</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Hero Right (Interactive Responsive 7-Image Slider Widget) -->
+            <div class="lg:col-span-5 relative">
+              <div class="absolute -inset-4 bg-brand-terracotta/5 rounded-3xl transform rotate-3 scale-95 pointer-events-none"></div>
+              
+              <!-- Slider Frame -->
+              <div 
+                id="hero-slider-container"
+                class="relative bg-white rounded-2xl shadow-xl overflow-hidden border border-stone-100 h-80 sm:h-96 lg:h-[440px] w-full transition-all group"
+                onmouseenter="stopSliderAutoplay()"
+                onmouseleave="startSliderAutoplay()"
+                ontouchstart="stopSliderAutoplay()"
+                ontouchend="startSliderAutoplay()"
+              >
+                <!-- Slide 1 -->
+                <div class="hero-slide active-slide">
+                  <img src="https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Basil Margherita">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent z-10"></div>
+                  <div class="absolute bottom-6 left-6 right-6 text-white z-20 space-y-1">
+                    <span class="bg-brand-terracotta text-white font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">Featured Choice ⭐</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold pt-1">Classic Basil & Buffalo Margherita</h3>
+                    <p class="text-stone-200 text-xs line-clamp-2">San Marzano tomatoes, fresh pulled buffalo mozzarella, fragrant sweet basil, and high-quality olive oil.</p>
+                    <button onclick="openRecipe('margherita')" class="mt-2 text-xs bg-white text-brand-stone font-bold px-4 py-2 rounded-full hover:bg-brand-mozzarella transition-colors">Bake This Recipe <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                  </div>
+                </div>
+
+                <!-- Slide 2 -->
+                <div class="hero-slide">
+                  <img src="https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Cast Iron Pesto">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent z-10"></div>
+                  <div class="absolute bottom-6 left-6 right-6 text-white z-20 space-y-1">
+                    <span class="bg-brand-sage text-white font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">Fast & Savory ⏱️</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold pt-1">Crispy Cast-Iron Spinach & Pesto</h3>
+                    <p class="text-stone-200 text-xs line-clamp-2">Deep skillet-baked pan pizza featuring fresh basil pesto, wilted baby spinach, and rich goat cheese.</p>
+                    <button onclick="openRecipe('castiron-pesto')" class="mt-2 text-xs bg-white text-brand-stone font-bold px-4 py-2 rounded-full hover:bg-brand-mozzarella transition-colors">Bake This Recipe <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                  </div>
+                </div>
+
+                <!-- Slide 3 -->
+                <div class="hero-slide">
+                  <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="White Truffle">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent z-10"></div>
+                  <div class="absolute bottom-6 left-6 right-6 text-white z-20 space-y-1">
+                    <span class="bg-amber-600 text-white font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">Gourmet Luxury 🧀</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold pt-1">White Truffle & Wild Mushroom</h3>
+                    <p class="text-stone-200 text-xs line-clamp-2">Roasted wild mushrooms, whipped garlic ricotta, Fontina, and a premium white truffle oil drizzle.</p>
+                    <button onclick="openRecipe('white-truffle')" class="mt-2 text-xs bg-white text-brand-stone font-bold px-4 py-2 rounded-full hover:bg-brand-mozzarella transition-colors">Bake This Recipe <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                  </div>
+                </div>
+
+                <!-- Slide 4 -->
+                <div class="hero-slide">
+                  <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Garden Veggie">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent z-10"></div>
+                  <div class="absolute bottom-6 left-6 right-6 text-white z-20 space-y-1">
+                    <span class="bg-emerald-600 text-white font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">Vibrant & Healthy 🥦</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold pt-1">Classic Garden Veggie Feast</h3>
+                    <p class="text-stone-200 text-xs line-clamp-2">Loaded to the brim with sweet bell peppers, red onions, black olives, corn, and cherry tomatoes.</p>
+                    <button onclick="openRecipe('garden-veggie')" class="mt-2 text-xs bg-white text-brand-stone font-bold px-4 py-2 rounded-full hover:bg-brand-mozzarella transition-colors">Bake This Recipe <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                  </div>
+                </div>
+
+                <!-- Slide 5 -->
+                <div class="hero-slide">
+                  <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Four Cheese">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent z-10"></div>
+                  <div class="absolute bottom-6 left-6 right-6 text-white z-20 space-y-1">
+                    <span class="bg-orange-600 text-white font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">Cheese Lovers 🧀</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold pt-1">Quattro Formaggi (Four Cheese)</h3>
+                    <p class="text-stone-200 text-xs line-clamp-2">A bubbling blend of Mozzarella, Gorgonzola, Parmigiano-Reggiano, and dollops of fresh Ricotta.</p>
+                    <button onclick="openRecipe('quattro-formaggi')" class="mt-2 text-xs bg-white text-brand-stone font-bold px-4 py-2 rounded-full hover:bg-brand-mozzarella transition-colors">Bake This Recipe <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                  </div>
+                </div>
+
+                <!-- Slide 6 -->
+                <div class="hero-slide">
+                  <img src="https://images.unsplash.com/photo-1594007654729-407ededc4963?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Greek Feta">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent z-10"></div>
+                  <div class="absolute bottom-6 left-6 right-6 text-white z-20 space-y-1">
+                    <span class="bg-cyan-600 text-white font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">Mediterranean 🍃</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold pt-1">Greek Feta, Spinach & Onion</h3>
+                    <p class="text-stone-200 text-xs line-clamp-2">Crisp fresh baby spinach, organic Greek feta crumbles, red onion, and a light garlic olive oil base.</p>
+                    <button onclick="openRecipe('greek-feta')" class="mt-2 text-xs bg-white text-brand-stone font-bold px-4 py-2 rounded-full hover:bg-brand-mozzarella transition-colors">Bake This Recipe <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                  </div>
+                </div>
+
+                <!-- Slide 7 -->
+                <div class="hero-slide">
+                  <img src="https://images.unsplash.com/photo-1511018556340-d16986a1c194?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover" alt="Caprese Deluxe">
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent z-10"></div>
+                  <div class="absolute bottom-6 left-6 right-6 text-white z-20 space-y-1">
+                    <span class="bg-red-700 text-white font-bold text-[10px] px-2.5 py-1 rounded-full uppercase tracking-wider">Summer Fresh 🍅</span>
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold pt-1">Caprese Salad Deluxe Pizza</h3>
+                    <p class="text-stone-200 text-xs line-clamp-2">Baked bare, then dressed immediately with sliced raw heirloom tomatoes, basil, and thick sweet balsamic glaze.</p>
+                    <button onclick="openRecipe('caprese-deluxe')" class="mt-2 text-xs bg-white text-brand-stone font-bold px-4 py-2 rounded-full hover:bg-brand-mozzarella transition-colors">Bake This Recipe <i class="fa-solid fa-chevron-right ml-1"></i></button>
+                  </div>
+                </div>
+
+                <!-- Overlay Arrows (Interactive Navigation) -->
+                <button 
+                  onclick="prevHeroSlide(event)" 
+                  class="absolute left-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white/70 hover:bg-white text-stone-800 flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 hover:scale-105 active:scale-95 focus:opacity-100 shadow-md focus:outline-none"
+                  aria-label="Previous Slide"
+                >
+                  <i class="fa-solid fa-chevron-left text-sm"></i>
+                </button>
+                <button 
+                  onclick="nextHeroSlide(event)" 
+                  class="absolute right-3 top-1/2 -translate-y-1/2 z-30 w-9 h-9 rounded-full bg-white/70 hover:bg-white text-stone-800 flex items-center justify-center transition-all opacity-0 group-hover:opacity-100 hover:scale-105 active:scale-95 focus:opacity-100 shadow-md focus:outline-none"
+                  aria-label="Next Slide"
+                >
+                  <i class="fa-solid fa-chevron-right text-sm"></i>
+                </button>
+
+                <!-- Navigation Indicator Dots -->
+                <div id="slider-dots-container" class="absolute bottom-3 left-1/2 -translate-x-1/2 z-30 flex gap-1.5">
+                  <!-- Generated Dynamically by JS -->
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY SELECTION CAROUSEL -->
+      <section class="py-6 bg-white border-b border-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <h3 class="font-serif text-xl font-bold text-brand-stone">What are you craving?</h3>
+              <p class="text-xs text-stone-500">Pick a category to filter Mom's recipes instantly</p>
+            </div>
+            
+            <div id="category-filters" class="flex flex-wrap gap-2 overflow-x-auto pb-2 md:pb-0">
+              <button onclick="filterRecipes('all')" id="filter-all" class="category-btn active-tag px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-full text-xs font-extrabold transition-all">
+                🍕 All Recipes
+              </button>
+              <button onclick="filterRecipes('classics')" id="filter-classics" class="category-btn px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-full text-xs font-extrabold transition-all">
+                🍅 Classics
+              </button>
+              <button onclick="filterRecipes('easy')" id="filter-easy" class="category-btn px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-full text-xs font-extrabold transition-all">
+                ⏱️ Quick & Easy
+              </button>
+              <button onclick="filterRecipes('gourmet')" id="filter-gourmet" class="category-btn px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-full text-xs font-extrabold transition-all">
+                🧀 Gourmet & Creative
+              </button>
+              <button onclick="filterRecipes('sauces')" id="filter-sauces" class="category-btn px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-full text-xs font-extrabold transition-all">
+                🍃 Doughs & Sauces
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN RECIPES GRID -->
+      <section id="recipes-section" class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 scroll-mt-20">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-black text-brand-stone">Mom's Complete Cook Book</h2>
+            <p class="text-sm text-stone-500">Handcrafted, thoroughly tested vegetarian instructions</p>
+          </div>
+          <div class="bg-brand-sage/10 text-brand-sage px-3 py-1 rounded-full text-xs font-bold self-start sm:self-auto">
+            Showing <span id="visible-recipes-count">40</span> of 40 Recipes
+          </div>
+        </div>
+
+        <!-- Recipe grid container -->
+        <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Dynamic Content generated by Javascript -->
+        </div>
+      </section>
+
+      <!-- PANTRY SECTION -->
+      <section id="pantry-section" class="bg-brand-mozzarella py-12 border-y border-stone-200">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+          <span class="text-2xl">👩‍🍳</span>
+          <h3 class="font-serif text-2xl font-bold mt-2">What is in your fridge?</h3>
+          <p class="text-sm text-stone-600 mb-6 max-w-md mx-auto">Select the ingredients you have available, and we will recommend the best matched pizzas!</p>
+          
+          <div class="flex flex-wrap gap-2 justify-center max-w-2xl mx-auto" id="ingredients-selector-pool">
+            <!-- Dynamic checkboxes converted to pill buttons -->
+          </div>
+
+          <div class="mt-8">
+            <button onclick="matchPantryIngredients()" class="bg-brand-sage hover:bg-brand-sageHover text-white px-6 py-2.5 rounded-full font-bold text-sm shadow transition-all">
+              Find Matching Recipes <i class="fa-solid fa-magic ml-1"></i>
+            </button>
+          </div>
+
+          <!-- Matching results container -->
+          <div id="pantry-matches-output" class="mt-6 hidden">
+            <!-- Matches output -->
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- PAGE: RECIPE DETAILS TEMPLATE -->
+    <div id="page-recipe-details" class="hidden transition-opacity duration-300">
+      <!-- Generated via showRecipe() -->
+    </div>
+
+    <!-- PAGE: ABOUT MOM -->
+    <div id="page-about" class="hidden py-12 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center space-y-4 mb-12">
+        <h2 class="font-serif text-4xl font-black text-brand-stone">About Mom</h2>
+        <p class="text-brand-terracotta font-bold uppercase tracking-widest text-xs">Our Heritage & Pizza Philosophy</p>
+        <div class="w-16 h-1 bg-brand-terracotta mx-auto rounded"></div>
+      </div>
+
+      <div class="prose prose-stone lg:prose-lg mx-auto space-y-6 text-stone-700 leading-relaxed">
+        <p class="first-letter:text-5xl first-letter:font-serif first-letter:font-bold first-letter:text-brand-terracotta first-letter:mr-3 first-letter:float-left">
+          It all started in a tiny kitchen with an oven that ran 50 degrees too cold. 
+          As a vegetarian household, we found typical store-bought pizzas to be incredibly boring—usually restricted to standard frozen processed cheese or uninspired vegetable combinations that got soggy in the oven.
+        </p>
+        
+        <p>
+          Mom decided that pizza night should be the most exciting event of the week. She set out on a mission: to create a crust so crispy, airy, and delicious that you would want to eat it completely bare, topped with ingredients so vibrant that nobody would ever miss the meat.
+        </p>
+
+        <h3 class="font-serif text-2xl font-bold text-brand-stone mt-8">Our Baking Philosophy</h3>
+        <ul class="list-disc pl-5 space-y-2">
+          <li><strong>Slow Fermentation:</strong> Time is flavor. All our signature doughs ferment for at least 24 to 72 hours in the cold fridge to build complex structures.</li>
+          <li><strong>High Hydration:</strong> More water means a more explosive, puffy crust structure (cornicione) when baked in a hot home oven.</li>
+          <li><strong>No Meat, Ever:</strong> We rely on bold, earthy mushrooms, sharp cheeses, creamy sauces, fresh basil, sweet balsamic, and seasonal vegetables to deliver savory umami depth.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PAGE: CONTACT -->
+    <div id="page-contact" class="hidden py-12 max-w-xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center space-y-4 mb-8">
+        <h2 class="font-serif text-4xl font-black text-brand-stone">Send a Message</h2>
+        <p class="text-stone-500">Have an issue with your dough? Send Mom a note!</p>
+      </div>
+
+      <form onsubmit="handleContactSubmit(event)" class="bg-white rounded-2xl p-8 shadow-md border border-stone-200 space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1">Your Name</label>
+          <input required type="text" class="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:ring-2 focus:ring-brand-terracotta focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1">Email Address</label>
+          <input required type="email" class="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:ring-2 focus:ring-brand-terracotta focus:outline-none">
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-600 mb-1">Your Question / Message</label>
+          <textarea required rows="4" class="w-full px-4 py-2.5 rounded-lg border border-stone-200 focus:ring-2 focus:ring-brand-terracotta focus:outline-none" placeholder="Is your sourdough dough sticking? Let us know what happened!"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 bg-brand-terracotta hover:bg-brand-terracottaHover text-white font-bold rounded-lg transition-colors">
+          Send Message ✉️
+        </button>
+      </form>
+    </div>
+
+  </main>
+
+  <!-- COOK MODE DYNAMIC BANNER -->
+  <div id="cook-mode-panel" class="fixed bottom-4 right-4 z-50 bg-brand-stone text-white px-5 py-3 rounded-full shadow-2xl border border-stone-700 hidden flex items-center gap-3">
+    <div class="flex h-3.5 w-3.5 relative">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-sage opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-brand-sage"></span>
+    </div>
+    <span class="text-xs font-bold tracking-wider uppercase">Cook Mode Active: Screen kept awake</span>
+    <button onclick="toggleCookMode(false)" class="text-brand-terracotta font-extrabold text-sm ml-2 border-l border-stone-700 pl-3">
+      Turn Off
+    </button>
+  </div>
+
+  <!-- FLOATING APP NOTIFICATION TOAST -->
+  <div id="toast-notification" class="fixed bottom-4 left-4 z-50 bg-emerald-600 text-white px-4 py-3 rounded-xl shadow-2xl transition-all duration-300 transform translate-y-24 opacity-0 flex items-center gap-2">
+    <i class="fa-solid fa-check-circle"></i>
+    <span id="toast-message" class="text-sm font-semibold">Success!</span>
+  </div>
+
+  <!-- DOUGH CALCULATOR MODAL -->
+  <div id="dough-calc-modal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden no-print">
+    <div class="bg-white w-full max-w-lg rounded-2xl shadow-2xl overflow-hidden border border-stone-200 max-h-[90vh] overflow-y-auto">
+      <div class="bg-brand-terracotta px-6 py-4 text-white flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">⚖️</span>
+          <h3 class="font-serif text-lg font-bold">Mom's Interactive Dough Calculator</h3>
+        </div>
+        <button onclick="closeDoughCalculator()" class="text-white hover:text-stone-200 text-lg">
+          <i class="fa-solid fa-times"></i>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-6">
+        <p class="text-xs text-stone-600">
+          Adjust the desired variables below to dynamically generate the exact measurements (baker's percentage framework) for perfect Neapolitan-style pizza dough.
+        </p>
+
+        <!-- Slider: Number of Dough Balls -->
+        <div>
+          <div class="flex justify-between text-sm font-semibold mb-1">
+            <span>Dough Balls needed:</span>
+            <span class="text-brand-terracotta font-bold" id="val-balls">4</span>
+          </div>
+          <input 
+            type="range" min="1" max="12" value="4" step="1" 
+            oninput="calculateDough()" id="calc-balls"
+            class="w-full accent-brand-terracotta"
+          >
+        </div>
+
+        <!-- Slider: Single Dough Ball Weight -->
+        <div>
+          <div class="flex justify-between text-sm font-semibold mb-1">
+            <span>Single Ball Weight (grams):</span>
+            <span class="text-brand-terracotta font-bold" id="val-weight">250g</span>
+          </div>
+          <p class="text-[10px] text-stone-400 mb-1">250g is ideal for a classic 12-inch personal pizza.</p>
+          <input 
+            type="range" min="150" max="400" value="250" step="10" 
+            oninput="calculateDough()" id="calc-weight"
+            class="w-full accent-brand-terracotta"
+          >
+        </div>
+
+        <!-- Slider: Hydration Percentage -->
+        <div>
+          <div class="flex justify-between text-sm font-semibold mb-1">
+            <span>Water Hydration Percentage:</span>
+            <span class="text-brand-sage font-bold" id="val-hydration">65%</span>
+          </div>
+          <p class="text-[10px] text-stone-400 mb-1">60-65% hydration is best for conventional home kitchen ovens.</p>
+          <input 
+            type="range" min="55" max="80" value="65" step="1" 
+            oninput="calculateDough()" id="calc-hydration"
+            class="w-full accent-brand-sage"
+          >
+        </div>
+
+        <!-- Resulting Ingredients Calculations List -->
+        <div class="bg-brand-mozzarella p-5 rounded-xl border border-stone-200">
+          <h4 class="font-serif font-bold text-stone-800 text-sm mb-3 uppercase tracking-wider">Required Ingredients:</h4>
+          <div class="space-y-2.5 text-sm">
+            <div class="flex justify-between py-1 border-b border-stone-200/50">
+              <span class="font-medium">Total Flour (Type "00" or Bread Flour):</span>
+              <span class="font-bold text-brand-stone" id="calc-res-flour">--</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-stone-200/50">
+              <span class="font-medium">Total Water:</span>
+              <span class="font-bold text-brand-stone" id="calc-res-water">--</span>
+            </div>
+            <div class="flex justify-between py-1 border-b border-stone-200/50">
+              <span class="font-medium">Salt (Fine Sea Salt - 2.5%):</span>
+              <span class="font-bold text-brand-stone" id="calc-res-salt">--</span>
+            </div>
+            <div class="flex justify-between py-1">
+              <span class="font-medium">Instant Dry Yeast (1%):</span>
+              <span class="font-bold text-brand-stone" id="calc-res-yeast">--</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-stone-50 px-6 py-4 border-t border-stone-100 text-center">
+        <button onclick="closeDoughCalculator()" class="px-6 py-2 bg-stone-200 text-stone-800 font-bold rounded-full text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPT ENGINE -->
+  <script>
+    const RECIPES_DB = [
+      // CATEGORY: classics (10 recipes)
+      {
+        id: "margherita",
+        title: "Classic Basil & Buffalo Margherita",
+        description: "The ultimate traditional Italian pizza featuring simple slow-fermented crust, crushed San Marzano tomatoes, and fresh buffalo mozzarella.",
+        category: "classics",
+        tags: ["Vegetarian", "Classic", "Neapolitan"],
+        prepTime: 20,
+        cookTime: 10,
+        difficulty: "Easy",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "basil", "mozzarella", "olive oil"],
+        ingredients: [
+          { name: "Sourdough Pizza Dough (approx. 250g weight)", qty: 1, unit: "ball" },
+          { name: "San Marzano Canned Tomatoes (crushed with pinch of salt)", qty: 150, unit: "grams" },
+          { name: "Fresh Buffalo Mozzarella (pulled dry)", qty: 120, unit: "grams" },
+          { name: "Fresh Sweet Basil Leaves", qty: 6, unit: "leaves" },
+          { name: "Extra Virgin Olive Oil (high quality)", qty: 1.5, unit: "tbsp" }
+        ],
+        steps: [
+          "Stretch out your cold-fermented dough on a surface lightly dusted with semolina flour. Do not use a rolling pin - keep the edge crust (cornicione) puffy.",
+          "Spoon the crushed San Marzano tomatoes evenly over the middle of the dough disk.",
+          "Distribute the pulled pieces of fresh buffalo mozzarella evenly over the red tomato base.",
+          "Transfer the pizza carefully onto a preheated baking steel or cast-iron surface at your oven's maximum temperature (around 500°F / 260°C).",
+          "Bake for 8-10 minutes until the cheese is bubbling and crust is golden and scorched in parts.",
+          "Immediately after baking, garnish with whole fresh sweet basil leaves and drizzle with high-quality olive oil."
+        ],
+        reviews: [
+          { author: "Sarah M.", rating: 5, comment: "My kids devoured this! The dough instructions are foolproof.", date: "June 12, 2026" }
+        ]
+      },
+      {
+        id: "marinara",
+        title: "Marinara Speciale (No Cheese)",
+        description: "An ancient, vegan Neapolitan slice bursting with aromatic garlic, sweet tomatoes, and authentic wild oregano.",
+        category: "classics",
+        tags: ["Vegan", "Classic", "Garlic"],
+        prepTime: 15,
+        cookTime: 8,
+        difficulty: "Easy",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "garlic", "oregano", "olive oil"],
+        ingredients: [
+          { name: "Neapolitan Sourdough Dough", qty: 1, unit: "ball" },
+          { name: "San Marzano Pureed Tomatoes", qty: 180, unit: "grams" },
+          { name: "Garlic Cloves (sliced paper-thin)", qty: 3, unit: "cloves" },
+          { name: "Dried Mediterranean Oregano", qty: 1, unit: "tsp" },
+          { name: "Extra Virgin Olive Oil", qty: 2, unit: "tbsp" }
+        ],
+        steps: [
+          "Preheat your oven and pizza stone to 500°F.",
+          "Stretch dough to 12 inches.",
+          "Spoon tomatoes on top and spread evenly leaving a crust edge.",
+          "Scatter the garlic slices and wild oregano over the tomato sauce.",
+          "Drizzle the olive oil in a spiral starting from the center out.",
+          "Bake for 8 minutes until edges are crisp and brown."
+        ],
+        reviews: []
+      },
+      {
+        id: "quattro-formaggi",
+        title: "Quattro Formaggi (Four Cheese White)",
+        description: "An indulgent blend of Mozzarella, Gorgonzola, Parmigiano-Reggiano, and Creamy Ricotta.",
+        category: "classics",
+        tags: ["Vegetarian", "Cheesy", "Gourmet"],
+        prepTime: 20,
+        cookTime: 10,
+        difficulty: "Medium",
+        servings: 3,
+        imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["mozzarella", "ricotta", "oregano", "garlic"],
+        ingredients: [
+          { name: "Fermented Pizza Dough Ball", qty: 1, unit: "ball" },
+          { name: "Shredded Low-Moisture Mozzarella", qty: 100, unit: "grams" },
+          { name: "Creamy Gorgonzola crumbles", qty: 50, unit: "grams" },
+          { name: "Grated Parmigiano-Reggiano", qty: 30, unit: "grams" },
+          { name: "Fresh Ricotta spoonfuls", qty: 60, unit: "grams" },
+          { name: "Garlic Oil Base", qty: 1, unit: "tbsp" }
+        ],
+        steps: [
+          "Brush the stretched pizza skin with garlic oil.",
+          "Scatter mozzarella, Gorgonzola, and Parmigiano-Reggiano evenly.",
+          "Drop small spoonfuls of fresh ricotta across the pizza.",
+          "Bake at 500°F (260°C) for 10 minutes until cheese forms a golden bubbly canopy."
+        ],
+        reviews: []
+      },
+      {
+        id: "spicy-diavola",
+        title: "Spicy Vegetarian Diavola",
+        description: "A fiery red pizza utilizing chili oil, sliced jalapeños, and seitan sausage to pack a serious punch.",
+        category: "classics",
+        tags: ["Spicy", "Vegetarian", "Fiery"],
+        prepTime: 15,
+        cookTime: 9,
+        difficulty: "Easy",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "mozzarella", "garlic"],
+        ingredients: [
+          { name: "Pizza Dough Ball", qty: 1, unit: "ball" },
+          { name: "Spicy Tomato Sauce Base", qty: 150, unit: "grams" },
+          { name: "Fresh Mozzarella Cheese", qty: 100, unit: "grams" },
+          { name: "Sliced Jalapeño Peppers", qty: 1, unit: "whole" },
+          { name: "Hot Chili Drizzle Oil", qty: 1.5, unit: "tbsp" }
+        ],
+        steps: [
+          "Roll or stretch dough to personal pizza size.",
+          "Spread the spicy tomato sauce base.",
+          "Distribute fresh mozzarella and jalapeno slices evenly.",
+          "Bake in a hot oven for 9 minutes.",
+          "Drizzle generously with Hot Chili Oil immediately upon exit."
+        ],
+        reviews: []
+      },
+      {
+        id: "garden-veggie",
+        title: "Classic Garden Veggie Feast",
+        description: "Loaded to the brim with sweet bell peppers, red onions, black olives, sweetcorn, and fresh cherry tomatoes.",
+        category: "classics",
+        tags: ["Veggie Loaded", "Colorful", "Healthy"],
+        prepTime: 20,
+        cookTime: 11,
+        difficulty: "Easy",
+        servings: 4,
+        imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "mozzarella", "oregano"],
+        ingredients: [
+          { name: "Standard Pizza Dough", qty: 1, unit: "ball" },
+          { name: "Savory Red Marinara Sauce", qty: 160, unit: "grams" },
+          { name: "Low-moisture Mozzarella", qty: 120, unit: "grams" },
+          { name: "Diced Bell Peppers (Red & Green)", qty: 0.5, unit: "cup" },
+          { name: "Sliced Red Onion", qty: 0.25, unit: "cup" },
+          { name: "Sliced Black Olives", qty: 2, unit: "tbsp" }
+        ],
+        steps: [
+          "Stretch the dough and place on a parchment sheet.",
+          "Spread red marinara sauce, leaving a 1-inch border.",
+          "Layer the mozzarella and distribute veggies evenly on top.",
+          "Bake for 11 minutes at 450°F (230°C) until golden brown."
+        ],
+        reviews: []
+      },
+      {
+        id: "caprese-deluxe",
+        title: "Caprese Salad Deluxe Pizza",
+        description: "A gorgeous pie topped with raw sliced heirloom tomatoes, buffalo mozzarella, fresh basil, and thick balsamic glaze after baking.",
+        category: "classics",
+        tags: ["Fresh Toppings", "Summer", "Balsamic"],
+        prepTime: 20,
+        cookTime: 8,
+        difficulty: "Medium",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1511018556340-d16986a1c194?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "basil", "mozzarella", "olive oil"],
+        ingredients: [
+          { name: "Classic Neapolitan Dough Ball", qty: 1, unit: "ball" },
+          { name: "Extra Virgin Olive Oil Base", qty: 2, unit: "tbsp" },
+          { name: "Fresh Heirloom Tomatoes (sliced)", qty: 2, unit: "whole" },
+          { name: "Buffalo Mozzarella", qty: 120, unit: "grams" },
+          { name: "Fresh Sweet Basil Leaves", qty: 10, unit: "leaves" },
+          { name: "Balsamic Vinegar Reduction Glaze", qty: 2, unit: "tbsp" }
+        ],
+        steps: [
+          "Brush the stretched dough skin with olive oil and bake entirely plain for 7-8 minutes.",
+          "Immediately out of the oven, top with sliced fresh heirloom tomatoes and buffalo mozzarella.",
+          "Garnish with basil leaves and a heavy drizzle of rich balsamic glaze."
+        ],
+        reviews: []
+      },
+      {
+        id: "roasted-garlic-tomato",
+        title: "Roasted Garlic and Cherry Tomato",
+        description: "Sweet caramelized whole garlic cloves mixed with blistering cherry tomatoes on a light cheese base.",
+        category: "classics",
+        tags: ["Sweet Garlic", "Warm", "Classic"],
+        prepTime: 25,
+        cookTime: 10,
+        difficulty: "Easy",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1541743607450-5d4c35b623cf?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "garlic", "mozzarella"],
+        ingredients: [
+          { name: "Pizza Dough Ball", qty: 1, unit: "ball" },
+          { name: "Caramelized Garlic Cloves (softened)", qty: 10, unit: "cloves" },
+          { name: "Cherry Tomatoes (halved)", qty: 0.5, unit: "cup" },
+          { name: "Grated Mozzarella", qty: 100, unit: "grams" },
+          { name: "Fresh Thyme Sprigs", qty: 3, unit: "sprigs" }
+        ],
+        steps: [
+          "Preheat oven to 475°F.",
+          "Scatter the cheese, sweet garlic cloves, and cherry tomatoes over the stretched dough base.",
+          "Bake for 10 minutes until tomatoes blister and release their sweet juices.",
+          "Finish with fresh thyme leaves and cracked black pepper."
+        ],
+        reviews: []
+      },
+      {
+        id: "sicilian-eggplant",
+        title: "Sicilian Eggplant & Kalamata Olive",
+        description: "Rich roasted eggplant slices combined with sharp kalamata olives, capers, and light pecorino cheese.",
+        category: "classics",
+        tags: ["Sicilian", "Eggplant", "Rich"],
+        prepTime: 25,
+        cookTime: 12,
+        difficulty: "Medium",
+        servings: 3,
+        imageUrl: "https://images.unsplash.com/photo-1571066811602-71683a3f680d?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "mozzarella"],
+        ingredients: [
+          { name: "Dough Ball", qty: 1, unit: "ball" },
+          { name: "Roasted Eggplant slices (salted & drained)", qty: 1, unit: "cup" },
+          { name: "Kalamata Olives (stoned and halved)", qty: 0.25, unit: "cup" },
+          { name: "Capers (drained)", qty: 1, unit: "tbsp" },
+          { name: "Tomato Sauce Base", qty: 140, unit: "grams" },
+          { name: "Fresh Mozzarella", qty: 80, unit: "grams" }
+        ],
+        steps: [
+          "Spread tomato sauce over the stretched dough.",
+          "Distribute mozzarella, roasted eggplant slices, Kalamata olives, and capers.",
+          "Bake at 500°F (260°C) for 11-12 minutes until eggplant skin is crispy and tender."
+        ],
+        reviews: []
+      },
+      {
+        id: "greek-feta",
+        title: "Greek Feta, Spinach & Red Onion",
+        description: "A bright Mediterranean blend featuring dry feta cheese crumble, organic spinach, and vibrant red onions.",
+        category: "classics",
+        tags: ["Greek", "Feta", "Spinach"],
+        prepTime: 15,
+        cookTime: 10,
+        difficulty: "Easy",
+        servings: 3,
+        imageUrl: "https://images.unsplash.com/photo-1594007654729-407ededc4963?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["spinach", "mozzarella", "garlic", "oregano"],
+        ingredients: [
+          { name: "Pizza Crust Dough", qty: 1, unit: "ball" },
+          { name: "Fresh Baby Spinach (washed)", qty: 1, unit: "cup" },
+          { name: "Crumbled Greek Feta Cheese", qty: 80, unit: "grams" },
+          { name: "Red Onion sliced fine", qty: 0.25, unit: "cup" },
+          { name: "Diced Cucumber & Mint Greek tzatziki", qty: 2, unit: "tbsp" },
+          { name: "Shredded Mozzarella", qty: 60, unit: "grams" }
+        ],
+        steps: [
+          "Preheat oven to 475°F.",
+          "Spread mozzarella, raw spinach, red onions, and feta over the pizza.",
+          "Bake for 10 minutes.",
+          "Garnish with a light swirl of cool Greek tzatziki sauce right before slicing."
+        ],
+        reviews: []
+      },
+      {
+        id: "potato-rosemary",
+        title: "Neapolitan Potato, Rosemary & Garlic Oil",
+        description: "A traditional Roman white pizza topped with paper-thin potato slices, sea salt, and highly aromatic rosemary.",
+        category: "classics",
+        tags: ["White Pizza", "Roman style", "Potato"],
+        prepTime: 25,
+        cookTime: 12,
+        difficulty: "Medium",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["garlic", "olive oil"],
+        ingredients: [
+          { name: "Pizza Dough Ball", qty: 1, unit: "ball" },
+          { name: "Red Potatoes (sliced paper-thin with a mandoline)", qty: 1, unit: "cup" },
+          { name: "Fresh Rosemary Springs", qty: 3, unit: "sprigs" },
+          { name: "Coarse Sea Salt", qty: 1, unit: "tsp" },
+          { name: "Garlic infused Olive Oil", qty: 2, unit: "tbsp" }
+        ],
+        steps: [
+          "Soak potato slices in cold water for 15 minutes to release starch, then dry thoroughly.",
+          "Stretch dough, brush heavily with garlic-infused olive oil.",
+          "Arrange the dry potato slices in a slightly overlapping single layer.",
+          "Scatter fresh rosemary and coarse sea salt.",
+          "Bake on maximum heat for 12 minutes until potatoes are crispy-browned around the edges."
+        ],
+        reviews: []
+      },
+
+      // CATEGORY: easy (10 recipes)
+      {
+        id: "castiron-pesto",
+        title: "Fast Cast-Iron Spinach & Basil Pesto Pizza",
+        description: "Bake premium pan pizza right in your seasoned kitchen skillet! Features dynamic basil pesto, tender organic spinach, and goat cheese.",
+        category: "easy",
+        tags: ["Quick", "Cast Iron", "Veggie Loaded"],
+        prepTime: 15,
+        cookTime: 12,
+        difficulty: "Easy",
+        servings: 3,
+        imageUrl: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["pesto", "spinach", "goat cheese", "mozzarella"],
+        ingredients: [
+          { name: "Easy Instant Pizza Dough", qty: 1, unit: "ball" },
+          { name: "Creamy Basil Pesto Sauce", qty: 4, unit: "tbsp" },
+          { name: "Baby Spinach (washed and wilted lightly)", qty: 1, unit: "cup" },
+          { name: "Crumbled Goat Cheese", qty: 80, unit: "grams" },
+          { name: "Shredded Low-Moisture Mozzarella", qty: 100, unit: "grams" }
+        ],
+        steps: [
+          "Drizzle 2 tablespoons of olive oil into your 12-inch heavy cast-iron skillet.",
+          "Press and stretch your pizza dough directly into the bottom of the cold skillet, ensuring it reaches up the edges.",
+          "Spoon the basil pesto evenly over the dough surface, then sprinkle with shredded low-moisture mozzarella.",
+          "Evenly distribute the spinach and crumbles of goat cheese over top.",
+          "Bake in a preheated oven at 475°F (245°C) for 12-14 minutes until crust is crispy on the bottom.",
+          "Slide out with a spatula, slice and serve immediately!"
+        ],
+        reviews: [
+          { author: "Jason R.", rating: 5, comment: "Cast iron method creates the best crispy crust at home!", date: "June 14, 2026" }
+        ]
+      },
+      {
+        id: "french-bread",
+        title: "10-Minute French Bread Pizzas",
+        description: "Crispy french bread loaves split in half, coated in garlic butter, tomato sauce, and rapid bubbling cheese.",
+        category: "easy",
+        tags: ["French Bread", "Super Fast", "Kids Favorite"],
+        prepTime: 5,
+        cookTime: 8,
+        difficulty: "Easy",
+        servings: 4,
+        imageUrl: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "mozzarella", "garlic"],
+        ingredients: [
+          { name: "French Baguette Loaf (split lengthwise)", qty: 1, unit: "whole" },
+          { name: "Butter (softened with garlic salt)", qty: 2, unit: "tbsp" },
+          { name: "Quick Tomato Sauce", qty: 1, unit: "cup" },
+          { name: "Shredded Mozzarella Cheese", qty: 1.5, unit: "cups" }
+        ],
+        steps: [
+          "Preheat your oven's broiler on high.",
+          "Spread garlic butter over the cut faces of the split baguette.",
+          "Toast under broiler for 2 minutes.",
+          "Spread tomato sauce and top heavily with mozzarella.",
+          "Broil for 5-6 additional minutes until cheese is toasted and brown."
+        ],
+        reviews: []
+      },
+      {
+        id: "crispy-tortilla",
+        title: "Ultra-Thin Crispy Tortilla Pizza",
+        description: "An incredibly fast low-carb crust alternative using large flour tortillas baked to a cracker-like crisp.",
+        category: "easy",
+        tags: ["Ultra Thin", "Low Carb", "Fastest"],
+        prepTime: 5,
+        cookTime: 6,
+        difficulty: "Easy",
+        servings: 1,
+        imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "mozzarella", "oregano"],
+        ingredients: [
+          { name: "Large Flour Tortilla", qty: 1, unit: "whole" },
+          { name: "Tomato Sauce", qty: 2, unit: "tbsp" },
+          { name: "Grated Cheddar & Mozzarella Blend", qty: 0.5, unit: "cup" },
+          { name: "Dried Oregano", qty: 0.5, unit: "tsp" }
+        ],
+        steps: [
+          "Preheat oven to 400°F.",
+          "Bake the flour tortilla dry on a wire rack for 3 minutes until slightly rigid.",
+          "Remove and top with tomato sauce, mixed cheese, and oregano.",
+          "Return to oven and bake for 3-4 more minutes until edges are crisp and cheese is fully melted."
+        ],
+        reviews: []
+      },
+      {
+        id: "english-muffin",
+        title: "English Muffin Pizzas",
+        description: "The classic after-school snack. Toasted English muffins decorated like happy mini personal pizzas.",
+        category: "easy",
+        tags: ["Snack", "Kids", "Fun"],
+        prepTime: 5,
+        cookTime: 7,
+        difficulty: "Easy",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "mozzarella"],
+        ingredients: [
+          { name: "English Muffins (halved)", qty: 2, unit: "whole" },
+          { name: "Pizza Sauce", qty: 4, unit: "tbsp" },
+          { name: "Mild Shredded Mozzarella", qty: 0.5, unit: "cup" }
+        ],
+        steps: [
+          "Toast the English muffin halves lightly in a toaster.",
+          "Spread 1 tablespoon of pizza sauce on each toasted half.",
+          "Cover with mozzarella cheese.",
+          "Bake in a toaster oven at 400°F for 6-7 minutes until cheese bubbles."
+        ],
+        reviews: []
+      },
+      {
+        id: "naan-paneer",
+        title: "Indian Naan Paneer & Tandoori Pizza",
+        description: "Uses soft garlic naan as a rapid crust, layered with sweet tandoori marinade, soft paneer cubes, and red onion.",
+        category: "easy",
+        tags: ["Fusion", "Naan", "Paneer"],
+        prepTime: 10,
+        cookTime: 8,
+        difficulty: "Easy",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1594007654729-407ededc4963?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["garlic", "mozzarella"],
+        ingredients: [
+          { name: "Garlic Naan Breads", qty: 2, unit: "whole" },
+          { name: "Tandoori Sauce or Marinade", qty: 3, unit: "tbsp" },
+          { name: "Paneer Cheese Cubes (small)", qty: 100, unit: "grams" },
+          { name: "Red Onion sliced fine", qty: 0.25, unit: "cup" },
+          { name: "Fresh Cilantro for garnish", qty: 2, unit: "tbsp" }
+        ],
+        steps: [
+          "Preheat oven to 425°F.",
+          "Lay the naan breads on a baking sheet and brush lightly with water on edges.",
+          "Spread tandoori sauce, paneer cubes, and red onion over naan.",
+          "Bake for 8 minutes until naan is crisp.",
+          "Garnish with fresh raw cilantro leaves."
+        ],
+        reviews: []
+      },
+      {
+        id: "bagel-pizza",
+        title: "Cheesy Bagel Pizza Bites",
+        description: "Chewy, dense New York-style bagel halves toasted with marinara and melted sharp provolone cheese.",
+        category: "easy",
+        tags: ["Bagel", "Chewy", "Quick Snack"],
+        prepTime: 5,
+        cookTime: 8,
+        difficulty: "Easy",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "mozzarella"],
+        ingredients: [
+          { name: "Sesame Bagels (halved)", qty: 2, unit: "whole" },
+          { name: "Marinara Sauce", qty: 4, unit: "tbsp" },
+          { name: "Shredded Provolone & Mozzarella", qty: 1, unit: "cup" }
+        ],
+        steps: [
+          "Preheat oven to 375°F.",
+          "Spoon marinara onto each bagel slice.",
+          "Mound the shredded cheese over top.",
+          "Bake for 8-9 minutes until the bagel crust is crisp on the bottom."
+        ],
+        reviews: []
+      },
+      {
+        id: "sheet-pan-veggie",
+        title: "Family Sheet Pan Thick Pizza",
+        description: "Bake a massive rectangular pizza directly in your sheet pan, perfect for serving large dinner crowds easily.",
+        category: "easy",
+        tags: ["Sheet Pan", "Family Sized", "Thick Crust"],
+        prepTime: 20,
+        cookTime: 18,
+        difficulty: "Easy",
+        servings: 6,
+        imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "mozzarella", "oregano"],
+        ingredients: [
+          { name: "Thick Sheet Pan Pizza Dough", qty: 1, unit: "large ball" },
+          { name: "Classic Pizza Sauce", qty: 2, unit: "cups" },
+          { name: "Shredded Mozzarella", qty: 300, unit: "grams" },
+          { name: "Mixed Chopped Topping Veggies", qty: 1.5, unit: "cups" }
+        ],
+        steps: [
+          "Oil a large 18x13 inch rimmed sheet pan generously with olive oil.",
+          "Press the dough into the pan and stretch completely to the corners.",
+          "Let dough rest and rise in the pan for 15 minutes.",
+          "Spread sauce, cheese, and vegetables.",
+          "Bake at 450°F (230°C) for 18 minutes until bottom is fried gold and crunchy."
+        ],
+        reviews: []
+      },
+      {
+        id: "skillet-tortilla",
+        title: "Skillet Crispy Tortilla Quesadilla Pizza",
+        description: "Cooked on a stovetop burner! Double-decked flour tortillas filled with cheese and topped like a pizza.",
+        category: "easy",
+        tags: ["Stovetop", "Fast", "Quesadilla Style"],
+        prepTime: 5,
+        cookTime: 8,
+        difficulty: "Easy",
+        servings: 1,
+        imageUrl: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["mozzarella", "oregano"],
+        ingredients: [
+          { name: "Flour Tortillas", qty: 2, unit: "whole" },
+          { name: "Grated Cheddar Cheese", qty: 0.5, unit: "cup" },
+          { name: "Tomato Salsa or Marinara", qty: 2, unit: "tbsp" },
+          { name: "Sliced Jalapenos", qty: 6, unit: "slices" }
+        ],
+        steps: [
+          "Place one tortilla in a medium-hot skillet and sprinkle with cheese.",
+          "Top with the second tortilla, press flat, and flip when toasted.",
+          "Spread marinara, extra cheese, and jalapenos on the top face of the flipped tortilla.",
+          "Cover skillet with a lid for 3 minutes to melt cheese completely."
+        ],
+        reviews: []
+      },
+      {
+        id: "pita-pizza",
+        title: "Quick Greek Pita Bread Pizza",
+        description: "Soft pocket pita bread loaded with pizza toppings. Extremely convenient and incredibly fast to assemble.",
+        category: "easy",
+        tags: ["Pita", "Snack", "Extremely Quick"],
+        prepTime: 5,
+        cookTime: 6,
+        difficulty: "Easy",
+        servings: 1,
+        imageUrl: "https://images.unsplash.com/photo-1594007654729-407ededc4963?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "mozzarella"],
+        ingredients: [
+          { name: "Greek Pita Bread flat", qty: 1, unit: "whole" },
+          { name: "Pizza Sauce", qty: 3, unit: "tbsp" },
+          { name: "Shredded Mozzarella", qty: 0.5, unit: "cup" },
+          { name: "Sliced Black Olives", qty: 1, unit: "tbsp" }
+        ],
+        steps: [
+          "Preheat toaster oven to 400°F.",
+          "Spread pita with sauce, olives, and cheese.",
+          "Place pita directly on toaster oven rack.",
+          "Bake for 6 minutes until cheese is toasted gold."
+        ],
+        reviews: []
+      },
+      {
+        id: "pizza-mug",
+        title: "3-Minute Microwave Pizza in a Mug",
+        description: "Craving pizza at midnight? Mix rapid biscuit dough right in a ceramic mug and microwave it!",
+        category: "easy",
+        tags: ["Microwave", "College Student", "Instant"],
+        prepTime: 3,
+        cookTime: 1,
+        difficulty: "Easy",
+        servings: 1,
+        imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "mozzarella", "oregano"],
+        ingredients: [
+          { name: "All-Purpose Flour", qty: 4, unit: "tbsp" },
+          { name: "Baking Powder", qty: 0.125, unit: "tsp" },
+          { name: "Baking Soda", qty: 0.06, unit: "tsp" },
+          { name: "Milk or Water", qty: 3, unit: "tbsp" },
+          { name: "Olive Oil", qty: 1, unit: "tsp" },
+          { name: "Tomato Sauce & Mozzarella", qty: 2, unit: "tbsp" }
+        ],
+        steps: [
+          "In a microwave-safe ceramic mug, mix flour, baking powder, baking soda, and salt.",
+          "Add milk and olive oil, then stir with a fork into a wet paste.",
+          "Spoon tomato sauce over top of the dough.",
+          "Sprinkle cheese and optional oregano on the very top.",
+          "Microwave on high for 1 minute and 20 seconds. Let cool 1 minute before eating."
+        ],
+        reviews: []
+      },
+
+      // CATEGORY: gourmet (10 recipes)
+      {
+        id: "white-truffle",
+        title: "Gourmet White Truffle & Wild Mushroom",
+        description: "A rich, sophisticated treat for special occasions. Creamy garlic ricotta, roasted wild mushrooms, and luxurious truffle oil drizzle.",
+        category: "gourmet",
+        tags: ["Gourmet", "Mushroom", "Creamy Base"],
+        prepTime: 25,
+        cookTime: 9,
+        difficulty: "Medium",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["mushrooms", "ricotta", "garlic", "truffle oil"],
+        ingredients: [
+          { name: "Slow Fermented Neapolitan Dough", qty: 1, unit: "ball" },
+          { name: "Fresh Ricotta Cheese (whipped)", qty: 120, unit: "grams" },
+          { name: "Mixed Cremini & Oyster Mushrooms (sliced)", qty: 1.5, unit: "cups" },
+          { name: "Minced Roasted Garlic Cloves", qty: 3, unit: "cloves" },
+          { name: "White Truffle Oil (for finishing)", qty: 1, unit: "tsp" },
+          { name: "Shredded Fontina or Provolone Cheese", qty: 80, unit: "grams" }
+        ],
+        steps: [
+          "Sauté the mixed wild mushrooms with a bit of butter and olive oil until browned. Season with salt.",
+          "Stretch the room-temperature dough carefully to keep air bubbles inside.",
+          "Spread the whipped garlic ricotta base evenly across the skin.",
+          "Top with shredded Fontina cheese, roasted garlic, and the sautéed mushrooms.",
+          "Bake on a hot stone at 500°F (260°C) for approximately 8-9 minutes.",
+          "Garnish with a light drizzle of white truffle oil and fresh cracked pepper right out of the oven."
+        ],
+        reviews: []
+      },
+      {
+        id: "fig-onion-goat",
+        title: "Sweet Fig, Caramelized Onion & Goat Cheese",
+        description: "The ultimate savory-sweet harmony. Creamy goat cheese, sweet black mission figs, and buttery caramelized sweet onions.",
+        category: "gourmet",
+        tags: ["Sweet & Savory", "Fig", "Goat Cheese"],
+        prepTime: 30,
+        cookTime: 10,
+        difficulty: "Hard",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["goat cheese", "olive oil"],
+        ingredients: [
+          { name: "Sourdough Pizza Dough Ball", qty: 1, unit: "ball" },
+          { name: "Sweet Onions caramelized in butter", qty: 1, unit: "large" },
+          { name: "Fresh Black Mission Figs (quartered)", qty: 5, unit: "whole" },
+          { name: "Soft Goat Cheese (Chèvre) crumbled", qty: 100, unit: "grams" },
+          { name: "Fresh Arugula Leaves for topping", qty: 0.5, unit: "cup" },
+          { name: "Extra Virgin Olive Oil Base", qty: 1, unit: "tbsp" }
+        ],
+        steps: [
+          "Cook onions slowly in butter and sugar for 25 minutes until deep golden brown.",
+          "Stretch your pizza dough and brush with olive oil.",
+          "Spread caramelized onions, quartered figs, and crumbled goat cheese across the crust.",
+          "Bake at 475°F (245°C) for 10 minutes until edges are crisp and figs are warm.",
+          "Top with fresh arugula right before cutting and serving."
+        ],
+        reviews: []
+      },
+      {
+        id: "pear-pecorino",
+        title: "Roasted Pear, Pecorino & Honey Glaze",
+        description: "Sophisticated sweet pear slices, sharp pecorino romano cheese, walnuts, and a heavy glaze of wildflower honey.",
+        category: "gourmet",
+        tags: ["Elegant", "Pear", "Sweet Honey"],
+        prepTime: 20,
+        cookTime: 10,
+        difficulty: "Hard",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1541743607450-5d4c35b623cf?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["olive oil"],
+        ingredients: [
+          { name: "Dough Ball", qty: 1, unit: "ball" },
+          { name: "Ripe Bosc Pear (sliced paper-thin)", qty: 1, unit: "whole" },
+          { name: "Sharp Pecorino Romano Shavings", qty: 60, unit: "grams" },
+          { name: "Chopped Toasted Walnuts", qty: 0.25, unit: "cup" },
+          { name: "Wildflower Honey for drizzle", qty: 2, unit: "tbsp" },
+          { name: "Mozzarella Cheese base", qty: 80, unit: "grams" }
+        ],
+        steps: [
+          "Stretch dough skin to 12 inches.",
+          "Layer a thin base of grated mozzarella.",
+          "Arrange pear slices across the pizza.",
+          "Top with walnuts and bake at 475°F for 10 minutes.",
+          "Immediately out of oven, shave fresh Pecorino Romano on top and drizzle warm honey."
+        ],
+        reviews: []
+      },
+      {
+        id: "pumpkin-sage",
+        title: "Spicy Autumn Pumpkin & Crispy Sage",
+        description: "Earthy roasted butternut pumpkin puree, crispy fried fresh sage leaves, and melting creamy taleggio cheese.",
+        category: "gourmet",
+        tags: ["Autumn", "Pumpkin", "Sage"],
+        prepTime: 30,
+        cookTime: 11,
+        difficulty: "Medium",
+        servings: 3,
+        imageUrl: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["garlic", "olive oil"],
+        ingredients: [
+          { name: "Sourdough Pizza Dough", qty: 1, unit: "ball" },
+          { name: "Roasted Pumpkin Puree", qty: 0.75, unit: "cup" },
+          { name: "Taleggio or Brie Cheese slices", qty: 100, unit: "grams" },
+          { name: "Fresh Sage Leaves (fried in oil crisp)", qty: 8, unit: "leaves" },
+          { name: "Chili Flakes", qty: 0.5, unit: "tsp" }
+        ],
+        steps: [
+          "Preheat your oven and baking steel to 500°F.",
+          "Spread roasted pumpkin puree over the dough skin as the sauce.",
+          "Arrange Taleggio cheese and crispy sage leaves on top, then sprinkle chili flakes.",
+          "Bake for 11 minutes until the cheese is bubbling and crust is golden and browned."
+        ],
+        reviews: []
+      },
+      {
+        id: "elote-pizza",
+        title: "Elote Mexican Street Corn Pizza",
+        description: "Vibrant sweetcorn kernels roasted with garlic cream, topped with fresh cotija cheese, chili lime seasoning, and spicy mayo.",
+        category: "gourmet",
+        tags: ["Fusion", "Elote", "Sweetcorn"],
+        prepTime: 20,
+        cookTime: 9,
+        difficulty: "Medium",
+        servings: 3,
+        imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["garlic", "mozzarella"],
+        ingredients: [
+          { name: "Artisanal Pizza Dough", qty: 1, unit: "ball" },
+          { name: "Charred Corn Sweet Kernels", qty: 1, unit: "cup" },
+          { name: "Garlic Mayo / Sour Cream sauce", qty: 4, unit: "tbsp" },
+          { name: "Cotija or Feta Cheese", qty: 60, unit: "grams" },
+          { name: "Tajin Seasoning (Chili Lime)", qty: 1, unit: "tsp" },
+          { name: "Fresh Cilantro", qty: 2, unit: "tbsp" }
+        ],
+        steps: [
+          "Spoon the garlic cream sauce onto stretched dough.",
+          "Top with charred sweetcorn and a layer of mozzarella.",
+          "Bake at 500°F for 9 minutes.",
+          "Sprinkle cotija cheese, Tajin seasoning, and cilantro over the hot pizza immediately after baking."
+        ],
+        reviews: []
+      },
+      {
+        id: "spinoccoli",
+        title: "Artichoke, Spinoccoli & White Cream",
+        description: "A rich white garlic alfredo sauce topped with steamed broccoli florets, marinated artichoke hearts, and provolone.",
+        category: "gourmet",
+        tags: ["Creamy Alfredo", "Artichoke", "Broccoli"],
+        prepTime: 20,
+        cookTime: 10,
+        difficulty: "Easy",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["spinach", "ricotta", "garlic", "mozzarella"],
+        ingredients: [
+          { name: "Sourdough Dough Ball", qty: 1, unit: "ball" },
+          { name: "Creamy Alfredo Sauce Base", qty: 120, unit: "grams" },
+          { name: "Marinated Artichoke Hearts (chopped)", qty: 0.5, unit: "cup" },
+          { name: "Broccoli Florets (blanched & chopped)", qty: 0.5, unit: "cup" },
+          { name: "Shredded Mozzarella & Provolone", qty: 100, unit: "grams" }
+        ],
+        steps: [
+          "Spread the garlic Alfredo sauce over the stretched dough.",
+          "Add the cheese, blanched broccoli florets, and artichoke pieces.",
+          "Bake in a preheated 500°F oven for 10 minutes until cheese edges are bubbly brown."
+        ],
+        reviews: []
+      },
+      {
+        id: "chilli-tofu",
+        title: "Sweet Chilli Crispy Tofu & Broccoli",
+        description: "Bold Asian fusion! Sweet chili glaze, crisp marinated tofu cubes, baby broccoli, and sesame sprinkles.",
+        category: "gourmet",
+        tags: ["Fusion", "Tofu", "Sesame"],
+        prepTime: 25,
+        cookTime: 11,
+        difficulty: "Hard",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1571066811602-71683a3f680d?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["garlic"],
+        ingredients: [
+          { name: "Pizza Dough Ball", qty: 1, unit: "ball" },
+          { name: "Sweet Chili Glaze", qty: 4, unit: "tbsp" },
+          { name: "Marinated Tofu Cubes (crispy pan-fried)", qty: 100, unit: "grams" },
+          { name: "Baby Broccolini", qty: 4, unit: "stalks" },
+          { name: "Toasted Sesame Seeds", qty: 1, unit: "tsp" }
+        ],
+        steps: [
+          "Preheat your oven to 475°F.",
+          "Spread sweet chili sauce over the stretched crust.",
+          "Scatter the crispy fried tofu cubes and broccolini stalks.",
+          "Bake for 11 minutes.",
+          "Garnish with toasted sesame seeds and fresh scallions."
+        ],
+        reviews: []
+      },
+      {
+        id: "blackberry-brie",
+        title: "Blackberry, Pecan & Brie Dessert Pizza",
+        description: "A decadent gourmet dessert slice. Double cream brie cheese, organic sweet blackberries, pecans, and maple syrup.",
+        category: "gourmet",
+        tags: ["Dessert", "Sweet", "Brie"],
+        prepTime: 15,
+        cookTime: 8,
+        difficulty: "Medium",
+        servings: 4,
+        imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["olive oil"],
+        ingredients: [
+          { name: "Sweetened Pizza Dough Ball", qty: 1, unit: "ball" },
+          { name: "Double Cream Brie (sliced thin)", qty: 120, unit: "grams" },
+          { name: "Fresh Organic Blackberries", qty: 0.5, unit: "cup" },
+          { name: "Toasted Pecan Halves", qty: 0.25, unit: "cup" },
+          { name: "Organic Pure Maple Syrup", qty: 2, unit: "tbsp" }
+        ],
+        steps: [
+          "Stretch dough to 12 inches.",
+          "Arrange brie cheese slices and blackberries evenly across the sweet dough base.",
+          "Bake at 450°F (230°C) for 8 minutes until cheese melts completely.",
+          "Scatter toasted pecans and drizzle maple syrup over the hot pizza."
+        ],
+        reviews: []
+      },
+      {
+        id: "bbq-jackfruit",
+        title: "Smokey BBQ Pulled Jackfruit Pizza",
+        description: "Deep smokey BBQ sauce topped with tender spiced pulled jackfruit, sweetcorn, and red onion.",
+        category: "gourmet",
+        tags: ["BBQ", "Vegan Friendly", "Jackfruit"],
+        prepTime: 25,
+        cookTime: 12,
+        difficulty: "Medium",
+        servings: 3,
+        imageUrl: "https://images.unsplash.com/photo-1590947132387-155cc02f3212?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["mozzarella"],
+        ingredients: [
+          { name: "Pizza Dough Ball", qty: 1, unit: "ball" },
+          { name: "Smokey Hickory BBQ Sauce", qty: 120, unit: "grams" },
+          { name: "Pulled Canned Jackfruit (spiced and cooked)", qty: 1, unit: "cup" },
+          { name: "Sliced Sweet Onions", qty: 0.25, unit: "cup" },
+          { name: "Vegan Cheddar or Mozzarella", qty: 100, unit: "grams" }
+        ],
+        steps: [
+          "Spread hickory BBQ sauce over the stretched dough.",
+          "Scatter the cheese and cook jackfruit shreds.",
+          "Bake at 475°F for 12 minutes.",
+          "Drizzle with raw BBQ sauce and fresh parsley."
+        ],
+        reviews: []
+      },
+      {
+        id: "gorgonzola-walnut",
+        title: "Gorgonzola, Pear & Walnut Blossom",
+        description: "Pungent, sweet, and nutty. Features creamy gorgonzola, fresh pear ribbons, walnuts, and wild organic honey.",
+        category: "gourmet",
+        tags: ["Gourmet", "Sweet & Savory", "Peculiar"],
+        prepTime: 20,
+        cookTime: 10,
+        difficulty: "Medium",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1541743607450-5d4c35b623cf?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["olive oil"],
+        ingredients: [
+          { name: "Classic Dough Ball", qty: 1, unit: "ball" },
+          { name: "Creamy Gorgonzola Blue Cheese", qty: 80, unit: "grams" },
+          { name: "Grated Mozzarella", qty: 60, unit: "grams" },
+          { name: "Sweet Pear (thinly sliced)", qty: 1, unit: "whole" },
+          { name: "Walnut Halves", qty: 0.25, unit: "cup" }
+        ],
+        steps: [
+          "Spread a light layer of mozzarella, blue cheese, and pear slices.",
+          "Bake at 500°F (260°C) for 10 minutes.",
+          "Scatter toasted walnuts and honey over the top surface."
+        ],
+        reviews: []
+      },
+
+      // CATEGORY: sauces (10 recipes)
+      {
+        id: "classic-sauce",
+        title: "Mom's Famous Homemade Pizza Sauce",
+        description: "The aromatic red sauce recipe that forms the baseline flavor of every pizza in Mom's book. Fast, fresh, uncooked method.",
+        category: "sauces",
+        tags: ["Base Sauce", "Quick", "No Cook"],
+        prepTime: 10,
+        cookTime: 0,
+        difficulty: "Easy",
+        servings: 1,
+        imageUrl: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "garlic", "oregano", "olive oil"],
+        ingredients: [
+          { name: "San Marzano Whole Canned Tomatoes", qty: 400, unit: "grams" },
+          { name: "Extra Virgin Olive Oil", qty: 2, unit: "tbsp" },
+          { name: "Minced Fresh Garlic", qty: 1, unit: "clove" },
+          { name: "Dried Mediterranean Oregano", qty: 0.5, unit: "tsp" },
+          { name: "Fine Sea Salt", qty: 0.5, unit: "tsp" }
+        ],
+        steps: [
+          "Pour the canned whole San Marzano tomatoes with their juices into a mixing bowl.",
+          "Crush the tomatoes using clean hands to create an authentic rustic texture with tiny bits.",
+          "Add the olive oil, minced garlic, dried oregano, and fine sea salt.",
+          "Mix thoroughly with a spoon. No cooking required - the sauce will cook perfectly on the pizza dough itself."
+        ],
+        reviews: [
+          { author: "Maria V.", rating: 5, comment: "I'll never buy store-bought jarred pizza sauce again!", date: "June 10, 2026" }
+        ]
+      },
+      {
+        id: "72hr-sourdough",
+        title: "72-Hour Cold Fermented Dough",
+        description: "Slow fermentation produces complex lactobacillus flavors and a highly digestible, airy Neapolitan-style crust.",
+        category: "sauces",
+        tags: ["Slow Fermented", "Dough Base", "Sourdough"],
+        prepTime: 40,
+        cookTime: 10,
+        difficulty: "Hard",
+        servings: 4,
+        imageUrl: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["olive oil"],
+        ingredients: [
+          { name: "Type '00' Italian Flour", qty: 600, unit: "grams" },
+          { name: "Filtered Cool Water", qty: 390, unit: "ml" },
+          { name: "Active Sourdough Starter (mature)", qty: 60, unit: "grams" },
+          { name: "Fine Sea Salt", qty: 15, unit: "grams" }
+        ],
+        steps: [
+          "In a large bowl, dissolve sourdough starter completely in the cool water.",
+          "Add the flour and mix with hands for 5 minutes until fully hydrated. Rest for 30 minutes (autolyse).",
+          "Add sea salt and knead for 10-15 minutes until a smooth, gluten-windowpane structure forms.",
+          "Form into a tight ball, place in a sealed container, and ferment in the refrigerator for 72 hours.",
+          "Divide into 4 individual 250g dough balls, let rise at room temperature for 4 hours before stretching."
+        ],
+        reviews: []
+      },
+      {
+        id: "quick-dough",
+        title: "1-Hour Quick Yeast Pizza Dough",
+        description: "Short on time? This reliable fast yeast recipe will have delicious hot pizza dough ready to stretch in an hour flat.",
+        category: "sauces",
+        tags: ["Fast Dough", "Yeast", "Beginner Friendly"],
+        prepTime: 10,
+        cookTime: 0,
+        difficulty: "Easy",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["olive oil"],
+        ingredients: [
+          { name: "Bread Flour or All-Purpose Flour", qty: 350, unit: "grams" },
+          { name: "Warm Water (approx. 110°F)", qty: 220, unit: "ml" },
+          { name: "Instant Dry Yeast", qty: 7, unit: "grams" },
+          { name: "Granulated Sugar (to feed yeast)", qty: 1, unit: "tsp" },
+          { name: "Olive Oil", qty: 2, unit: "tbsp" }
+        ],
+        steps: [
+          "Whisk warm water, sugar, and instant dry yeast together in a bowl. Let sit for 5 minutes until frothy.",
+          "Add flour, olive oil, and 1 teaspoon of salt. Mix with a spoon until dough comes together.",
+          "Knead dough on a lightly floured countertop for 6-8 minutes.",
+          "Form into a tight ball, brush with olive oil, cover with a warm damp cloth, and let rise for 45 minutes until doubled."
+        ],
+        reviews: []
+      },
+      {
+        id: "cauliflower-crust",
+        title: "Gluten-Free Herb Cauliflower Crust",
+        description: "A super low-carb, grain-free vegetable pizza base seasoned with Italian herbs, garlic, and parmesan.",
+        category: "sauces",
+        tags: ["Gluten-Free", "Low Carb", "Keto"],
+        prepTime: 30,
+        cookTime: 15,
+        difficulty: "Hard",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1541743607450-5d4c35b623cf?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["garlic", "oregano"],
+        ingredients: [
+          { name: "Cauliflower Florets (riced)", qty: 1, unit: "large head" },
+          { name: "Egg (lightly beaten)", qty: 1, unit: "whole" },
+          { name: "Grated Parmesan Cheese", qty: 50, unit: "grams" },
+          { name: "Dried Italian Herb Blend", qty: 1, unit: "tsp" }
+        ],
+        steps: [
+          "Steam the riced cauliflower for 5 minutes, then let cool completely.",
+          "CRITICAL STEP: Place cauliflower in a clean dish towel and squeeze out EVERY drop of liquid water possible.",
+          "Mix dry squeezed cauliflower pulp with egg, parmesan, and Italian herbs into a dough paste.",
+          "Press into a flat round disk on baking paper. Pre-bake at 400°F (200°C) for 15-20 minutes until crust is browned.",
+          "Add pizza toppings and bake for 8 more minutes."
+        ],
+        reviews: []
+      },
+      {
+        id: "garlic-white-sauce",
+        title: "Herbed Garlic White Cream Sauce",
+        description: "A luxurious white garlic cream alfredo base seasoned with fresh black pepper and nutmeg.",
+        category: "sauces",
+        tags: ["Base Sauce", "White Base", "Creamy"],
+        prepTime: 10,
+        cookTime: 10,
+        difficulty: "Easy",
+        servings: 4,
+        imageUrl: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["garlic", "ricotta"],
+        ingredients: [
+          { name: "Heavy Cream", qty: 200, unit: "ml" },
+          { name: "Butter", qty: 2, unit: "tbsp" },
+          { name: "Minced Garlic", qty: 3, unit: "cloves" },
+          { name: "Grated Parmesan", qty: 50, unit: "grams" },
+          { name: "Pinch of Ground Nutmeg", qty: 1, unit: "pinch" }
+        ],
+        steps: [
+          "Melt butter in a small saucepan over medium-low heat.",
+          "Sauté the garlic for 1 minute until fragrant.",
+          "Pour in heavy cream and bring to a simmer.",
+          "Whisk in parmesan cheese and nutmeg until smooth. Simmer for 3 minutes to thicken."
+        ],
+        reviews: []
+      },
+      {
+        id: "walnut-pesto",
+        title: "Homemade Walnut & Basil Pesto",
+        description: "Fresh fragrant Genovese basil blended with toasted walnuts, garlic, olive oil, and parmigiano.",
+        category: "sauces",
+        tags: ["Base Sauce", "Basil Pesto", "Rich Green"],
+        prepTime: 10,
+        cookTime: 0,
+        difficulty: "Easy",
+        servings: 4,
+        imageUrl: "https://images.unsplash.com/photo-1593560708920-61dd98c46a4e?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["basil", "garlic", "pesto", "olive oil"],
+        ingredients: [
+          { name: "Fresh Basil Leaves", qty: 2, unit: "cups" },
+          { name: "Toasted Walnut Halves", qty: 50, unit: "grams" },
+          { name: "Garlic Cloves", qty: 2, unit: "cloves" },
+          { name: "Grated Parmigiano-Reggiano", qty: 50, unit: "grams" },
+          { name: "Extra Virgin Olive Oil", qty: 100, unit: "ml" }
+        ],
+        steps: [
+          "In a food processor, blend fresh basil, walnuts, garlic, and cheese until finely minced.",
+          "With the motor running, slowly stream in the extra virgin olive oil until smooth.",
+          "Season with salt and pepper to taste. Store with a thin layer of olive oil on top to prevent browning."
+        ],
+        reviews: []
+      },
+      {
+        id: "spicy-arrabiata",
+        title: "Spicy Arrabiata Red Pizza Sauce",
+        description: "An extra-fiery Roman red sauce seasoned with toasted red chili flakes and fresh flat-leaf parsley.",
+        category: "sauces",
+        tags: ["Base Sauce", "Spicy", "Tomato Base"],
+        prepTime: 10,
+        cookTime: 15,
+        difficulty: "Easy",
+        servings: 4,
+        imageUrl: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["tomatoes", "garlic", "olive oil"],
+        ingredients: [
+          { name: "San Marzano Crushed Tomatoes", qty: 400, unit: "grams" },
+          { name: "Red Chili Flakes", qty: 1, unit: "tbsp" },
+          { name: "Garlic Cloves (sliced)", qty: 3, unit: "cloves" },
+          { name: "Olive Oil", qty: 2, unit: "tbsp" }
+        ],
+        steps: [
+          "Heat olive oil in a skillet, sauté sliced garlic and chili flakes for 2 minutes.",
+          "Add crushed tomatoes and simmer on low for 12 minutes to thicken and mellow tomato acidity.",
+          "Stir in minced parsley and salt."
+        ],
+        reviews: []
+      },
+      {
+        id: "balsamic-glaze",
+        title: "Sweet Balsamic Glaze Reduction",
+        description: "A thick, sweet syrup glaze used for dressing fresh arugula, figs, and white cheese pizzas.",
+        category: "sauces",
+        tags: ["Garnish Drizzle", "Balsamic", "Sweet & Tart"],
+        prepTime: 2,
+        cookTime: 15,
+        difficulty: "Easy",
+        servings: 10,
+        imageUrl: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["olive oil"],
+        ingredients: [
+          { name: "Balsamic Vinegar of Modena", qty: 250, unit: "ml" },
+          { name: "Brown Sugar", qty: 2, unit: "tbsp" }
+        ],
+        steps: [
+          "Combine balsamic vinegar and brown sugar in a small saucepan.",
+          "Simmer slowly over medium-low heat until the mixture reduced by half (around 15 minutes).",
+          "The glaze is ready when it coats the back of a spoon. Cool completely before drizzling."
+        ],
+        reviews: []
+      },
+      {
+        id: "honey-hot",
+        title: "Mom's Honey Hot Drizzle",
+        description: "The ultimate modern sweet-heat garnish to dress Neapolitan crust corniciones.",
+        category: "sauces",
+        tags: ["Sweet Heat", "Garnish Drizzle", "Honey"],
+        prepTime: 5,
+        cookTime: 5,
+        difficulty: "Easy",
+        servings: 10,
+        imageUrl: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: [],
+        ingredients: [
+          { name: "Wildflower Honey", qty: 100, unit: "ml" },
+          { name: "Hot Pepper Sauce (Sriracha or Cholula)", qty: 2, unit: "tbsp" },
+          { name: "Apple Cider Vinegar", qty: 1, unit: "tsp" }
+        ],
+        steps: [
+          "Gently warm wildflower honey in a small pan (do not boil).",
+          "Whisk in hot sauce and apple cider vinegar.",
+          "Pour into a squeeze bottle and use as pizza crust drizzle."
+        ],
+        reviews: []
+      },
+      {
+        id: "keto-dough",
+        title: "Keto Almond Flour Fathead Dough",
+        description: "Low-carb high-fat keto crust recipe utilizing melted mozzarella cheese and superfine almond flour.",
+        category: "sauces",
+        tags: ["Keto", "Gluten-Free", "Low Carb"],
+        prepTime: 15,
+        cookTime: 12,
+        difficulty: "Medium",
+        servings: 2,
+        imageUrl: "https://images.unsplash.com/photo-1541743607450-5d4c35b623cf?auto=format&fit=crop&q=80&w=800",
+        pantryMatches: ["mozzarella"],
+        ingredients: [
+          { name: "Superfine Almond Flour", qty: 150, unit: "grams" },
+          { name: "Shredded Mozzarella Cheese (melted)", qty: 200, unit: "grams" },
+          { name: "Cream Cheese", qty: 2, unit: "tbsp" },
+          { name: "Egg (lightly beaten)", qty: 1, unit: "whole" }
+        ],
+        steps: [
+          "Melt shredded mozzarella and cream cheese together in a microwave-safe bowl (around 1 minute).",
+          "Mix the melted cheese thoroughly with almond flour and egg to form a uniform dough ball.",
+          "Roll flat between two sheets of parchment paper.",
+          "Prick dough with a fork and bake at 400°F (200°C) for 12 minutes until brown before topping."
+        ],
+        reviews: []
+      }
+    ];
+
+    // Global state variables
+    let currentCategoryFilter = 'all';
+    let activeCookMode = false;
+    let wakeLock = null;
+
+    // HERO CAROUSEL VARIABLES & DRIVER
+    let currentHeroSlideIndex = 0;
+    let heroSliderTimer = null;
+
+    function initHeroSlider() {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dotsContainer = document.getElementById('slider-dots-container');
+      
+      if (!slides.length || !dotsContainer) return;
+      
+      // Clear legacy indicators if any
+      dotsContainer.innerHTML = '';
+
+      // Generate Dot Controls
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = `w-2 h-2 rounded-full transition-all duration-300 focus:outline-none ${index === 0 ? 'bg-white w-5' : 'bg-white/40'}`;
+        dot.setAttribute('aria-label', `Navigate to slide ${index + 1}`);
+        dot.onclick = (e) => {
+          e.stopPropagation();
+          setHeroSlide(index);
+        };
+        dotsContainer.appendChild(dot);
+      });
+
+      startSliderAutoplay();
+    }
+
+    function setHeroSlide(index) {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('#slider-dots-container button');
+      
+      if (!slides.length) return;
+
+      // Wrap-around calculations
+      if (index >= slides.length) {
+        currentHeroSlideIndex = 0;
+      } else if (index < 0) {
+        currentHeroSlideIndex = slides.length - 1;
+      } else {
+        currentHeroSlideIndex = index;
+      }
+
+      // Sync Slides
+      slides.forEach((slide, idx) => {
+        if (idx === currentHeroSlideIndex) {
+          slide.classList.add('active-slide');
+        } else {
+          slide.classList.remove('active-slide');
+        }
+      });
+
+      // Sync Dots
+      dots.forEach((dot, idx) => {
+        if (idx === currentHeroSlideIndex) {
+          dot.classList.add('bg-white', 'w-5');
+          dot.classList.remove('bg-white/40');
+        } else {
+          dot.classList.remove('bg-white', 'w-5');
+          dot.classList.add('bg-white/40');
+        }
+      });
+    }
+
+    function nextHeroSlide(event) {
+      if (event) event.stopPropagation();
+      setHeroSlide(currentHeroSlideIndex + 1);
+    }
+
+    function prevHeroSlide(event) {
+      if (event) event.stopPropagation();
+      setHeroSlide(currentHeroSlideIndex - 1);
+    }
+
+    function startSliderAutoplay() {
+      stopSliderAutoplay();
+      heroSliderTimer = setInterval(() => {
+        nextHeroSlide();
+      }, 5000); // Transitions slide every 5 seconds
+    }
+
+    function stopSliderAutoplay() {
+      if (heroSliderTimer) {
+        clearInterval(heroSliderTimer);
+        heroSliderTimer = null;
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // MOBILE DRAWER NAVIGATION ENGINE
+    // -------------------------------------------------------------------------
+    function toggleMobileMenu(isOpen) {
+      const drawer = document.getElementById('mobile-menu-drawer');
+      const content = document.getElementById('mobile-drawer-content');
+      
+      if (isOpen) {
+        drawer.classList.remove('pointer-events-none', 'opacity-0');
+        drawer.classList.add('opacity-100');
+        content.classList.remove('translate-x-full');
+      } else {
+        drawer.classList.add('pointer-events-none', 'opacity-0');
+        drawer.classList.remove('opacity-100');
+        content.classList.add('translate-x-full');
+      }
+    }
+
+    function mobileNav(action) {
+      toggleMobileMenu(false);
+      
+      setTimeout(() => {
+        if (action === 'home') {
+          navigateTo('home');
+        } else if (action === 'all-recipes') {
+          scrollToSection('recipes-section');
+          filterRecipes('all');
+        } else if (action === 'classics') {
+          scrollToSection('recipes-section');
+          filterRecipes('classics');
+        } else if (action === 'easy') {
+          scrollToSection('recipes-section');
+          filterRecipes('easy');
+        } else if (action === 'gourmet') {
+          scrollToSection('recipes-section');
+          filterRecipes('gourmet');
+        } else if (action === 'sauces') {
+          scrollToSection('recipes-section');
+          filterRecipes('sauces');
+        } else if (action === 'calculator') {
+          openDoughCalculator();
+        } else if (action === 'about') {
+          navigateTo('about');
+        } else if (action === 'contact') {
+          navigateTo('contact-page');
+        }
+      }, 250);
+    }
+
+    // -------------------------------------------------------------------------
+    // PAGE ROUTING & NAVIGATION
+    // -------------------------------------------------------------------------
+    function navigateTo(pageId) {
+      document.getElementById('page-home').classList.add('hidden');
+      document.getElementById('page-recipe-details').classList.add('hidden');
+      document.getElementById('page-about').classList.add('hidden');
+      document.getElementById('page-contact').classList.add('hidden');
+
+      if (pageId === 'home') {
+        document.getElementById('page-home').classList.remove('hidden');
+      } else if (pageId === 'about') {
+        document.getElementById('page-about').classList.remove('hidden');
+      } else if (pageId === 'contact-page') {
+        document.getElementById('page-contact').classList.remove('hidden');
+      }
+
+      window.scrollTo(0, 0);
+    }
+
+    function scrollToSection(sectionId) {
+      navigateTo('home');
+      const target = document.getElementById(sectionId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // RECIPES LISTING ENGINE
+    // -------------------------------------------------------------------------
+    function renderRecipes(filterKey = 'all', searchString = '') {
+      const grid = document.getElementById('recipes-grid');
+      grid.innerHTML = '';
+      
+      let filtered = RECIPES_DB;
+
+      if (filterKey !== 'all') {
+        filtered = filtered.filter(recipe => recipe.category === filterKey);
+      }
+
+      if (searchString.trim() !== '') {
+        const query = searchString.toLowerCase();
+        filtered = filtered.filter(recipe => 
+          recipe.title.toLowerCase().includes(query) ||
+          recipe.description.toLowerCase().includes(query) ||
+          recipe.tags.some(tag => tag.toLowerCase().includes(query))
+        );
+      }
+
+      document.getElementById('visible-recipes-count').textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center text-stone-500 bg-stone-100 rounded-xl">
+            <p class="font-bold text-lg">No matching recipes found!</p>
+            <p class="text-sm">Try searching for ingredients like "cheese", "mushroom", or "sauce".</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(recipe => {
+        const avgRating = calculateAverageRating(recipe.reviews);
+        
+        const card = document.createElement('div');
+        card.className = "bg-white rounded-2xl shadow-sm border border-stone-200 overflow-hidden transform hover:-translate-y-1 transition-all duration-300 hover:shadow-lg";
+        card.innerHTML = `
+          <div class="relative h-52 bg-stone-100">
+            <img 
+              src="${recipe.imageUrl}" 
+              alt="${recipe.title}" 
+              class="w-full h-full object-cover"
+              onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800'"
+            >
+            <div class="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
+              ${recipe.tags.map(t => `<span class="bg-white/95 backdrop-blur-sm text-stone-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full shadow-sm">${t}</span>`).join('')}
+            </div>
+          </div>
+          <div class="p-5 space-y-3">
+            <div class="flex items-center justify-between text-xs text-stone-500">
+              <span class="flex items-center gap-1"><i class="fa-solid fa-clock"></i> ${recipe.prepTime + recipe.cookTime} Mins</span>
+              <span class="flex items-center gap-1 font-semibold text-brand-sage"><i class="fa-solid fa-gauge"></i> ${recipe.difficulty}</span>
+            </div>
+            
+            <h3 class="font-serif font-black text-lg text-stone-800 line-clamp-1">${recipe.title}</h3>
+            <p class="text-xs text-stone-600 line-clamp-2 leading-relaxed">${recipe.description}</p>
+            
+            <div class="pt-4 border-t border-stone-100 flex items-center justify-between">
+              <span class="text-xs font-bold text-stone-700">
+                ⭐ <span class="text-brand-stone font-extrabold">${avgRating}</span> (${recipe.reviews.length})
+              </span>
+              <button 
+                onclick="openRecipe('${recipe.id}')" 
+                class="bg-brand-terracotta/10 hover:bg-brand-terracotta text-brand-terracotta hover:text-white px-4 py-2 rounded-full text-xs font-bold transition-all"
+              >
+                Get Recipe
+              </button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterRecipes(categoryKey) {
+      const buttons = document.querySelectorAll('.category-btn');
+      buttons.forEach(btn => btn.classList.remove('active-tag'));
+      
+      const activeBtn = document.getElementById(`filter-${categoryKey}`);
+      if (activeBtn) activeBtn.classList.add('active-tag');
+
+      currentCategoryFilter = categoryKey;
+      renderRecipes(categoryKey, document.getElementById('search-input').value);
+    }
+
+    function handleSearch(val) {
+      renderRecipes(currentCategoryFilter, val);
+    }
+
+    function handleSearchMobile(val) {
+      renderRecipes(currentCategoryFilter, val);
+    }
+
+    function calculateAverageRating(reviews) {
+      if (!reviews || reviews.length === 0) return 4.9;
+      const total = reviews.reduce((sum, r) => sum + r.rating, 0);
+      return (total / reviews.length).toFixed(1);
+    }
+
+    // -------------------------------------------------------------------------
+    // PANTRY INGREDIENT MATCHING MODULE
+    // -------------------------------------------------------------------------
+    const POOL_INGREDIENTS = [
+      "tomatoes", "basil", "mozzarella", "pesto", "spinach", 
+      "goat cheese", "mushrooms", "ricotta", "garlic", "truffle oil", "oregano"
+    ];
+    let selectedPantry = [];
+
+    function setupPantrySelector() {
+      const container = document.getElementById('ingredients-selector-pool');
+      container.innerHTML = '';
+      
+      POOL_INGREDIENTS.forEach(ing => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `pantry-item-${ing}`;
+        btn.className = "px-4 py-2 bg-white text-stone-700 border border-stone-300 rounded-full text-xs font-semibold hover:border-brand-terracotta transition-colors flex items-center gap-1.5";
+        btn.innerHTML = `${ing} <i class="fa-solid fa-plus text-[10px] text-stone-400"></i>`;
+        btn.onclick = () => togglePantryIngredient(ing);
+        container.appendChild(btn);
+      });
+    }
+
+    function togglePantryIngredient(ing) {
+      const index = selectedPantry.indexOf(ing);
+      const btn = document.getElementById(`pantry-item-${ing}`);
+      
+      if (index === -1) {
+        selectedPantry.push(ing);
+        btn.classList.add('bg-brand-sage', 'text-white', 'border-brand-sage');
+        btn.classList.remove('bg-white', 'text-stone-700', 'border-stone-300');
+        btn.querySelector('i').className = "fa-solid fa-check text-[10px] text-white";
+      } else {
+        selectedPantry.splice(index, 1);
+        btn.classList.remove('bg-brand-sage', 'text-white', 'border-brand-sage');
+        btn.classList.add('bg-white', 'text-stone-700', 'border-stone-300');
+        btn.querySelector('i').className = "fa-solid fa-plus text-[10px] text-stone-400";
+      }
+    }
+
+    function matchPantryIngredients() {
+      const output = document.getElementById('pantry-matches-output');
+      output.classList.remove('hidden');
+      
+      if (selectedPantry.length === 0) {
+        output.innerHTML = `
+          <div class="p-4 bg-orange-100 text-brand-terracotta rounded-xl text-sm font-semibold max-w-sm mx-auto">
+            ⚠️ Please select at least one pantry item!
+          </div>
+        `;
+        return;
+      }
+
+      const matches = RECIPES_DB.filter(recipe => {
+        return recipe.pantryMatches.some(ing => selectedPantry.includes(ing));
+      });
+
+      if (matches.length === 0) {
+        output.innerHTML = `
+          <div class="p-4 bg-stone-100 text-stone-600 rounded-xl text-sm max-w-md mx-auto">
+            No exact matches, but Mom's classic <strong>Margherita</strong> works with almost anything!
+          </div>
+        `;
+        return;
+      }
+
+      output.innerHTML = `
+        <div class="max-w-md mx-auto bg-white border border-brand-sage/20 rounded-xl p-5 shadow-sm text-left">
+          <h4 class="font-bold text-brand-sage text-sm mb-3">🍳 Recommended Pizzas matching [${selectedPantry.join(', ')}]:</h4>
+          <div class="space-y-3">
+            ${matches.map(m => `
+              <div class="flex justify-between items-center border-b border-stone-100 pb-2">
+                <div>
+                  <h5 class="font-bold text-sm text-stone-800">${m.title}</h5>
+                  <p class="text-xs text-stone-500">${m.prepTime + m.cookTime} Mins total</p>
+                </div>
+                <button onclick="openRecipe('${m.id}')" class="text-xs font-bold text-brand-terracotta hover:underline">
+                  Bake Now <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    // -------------------------------------------------------------------------
+    // ACTIVE RECIPE PROFILE DETAILS ENGINE
+    // -------------------------------------------------------------------------
+    let currentActiveRecipe = null;
+    let servingMultiplier = 1;
+
+    function openRecipe(recipeId) {
+      const recipe = RECIPES_DB.find(r => r.id === recipeId);
+      if (!recipe) return;
+
+      currentActiveRecipe = recipe;
+      servingMultiplier = 1; 
+
+      document.getElementById('page-home').classList.add('hidden');
+      document.getElementById('page-about').classList.add('hidden');
+      document.getElementById('page-contact').classList.add('hidden');
+      
+      const detailContainer = document.getElementById('page-recipe-details');
+      detailContainer.classList.remove('hidden');
+      window.scrollTo(0,0);
+
+      renderActiveRecipeDetail();
+    }
+
+    function renderActiveRecipeDetail() {
+      const r = currentActiveRecipe;
+      if (!r) return;
+
+      const container = document.getElementById('page-recipe-details');
+      const avgRating = calculateAverageRating(r.reviews);
+
+      container.innerHTML = `
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12 print-container">
+          
+          <!-- Back navigation -->
+          <div class="flex justify-between items-center mb-6 no-print">
+            <button onclick="navigateTo('home')" class="text-sm font-bold text-stone-600 hover:text-brand-terracotta flex items-center gap-1">
+              <i class="fa-solid fa-arrow-left"></i> Back to Recipes
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="printRecipe()" class="px-4 py-2 border border-stone-300 rounded-full text-xs font-bold text-stone-700 hover:bg-stone-100 flex items-center gap-1.5">
+                <i class="fa-solid fa-print"></i> Print Recipe
+              </button>
+              <button onclick="toggleCookMode(true)" class="px-4 py-2 bg-brand-stone hover:bg-black text-white rounded-full text-xs font-bold flex items-center gap-1.5 shadow-md">
+                <i class="fa-solid fa-mobile-screen-button"></i> Keep Awake
+              </button>
+            </div>
+          </div>
+
+          <!-- Header Layout -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- Food Picture -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="relative rounded-2xl overflow-hidden shadow-md aspect-[4/3] bg-stone-100">
+                <img 
+                  src="${r.imageUrl}" 
+                  alt="${r.title}" 
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&q=80&w=800'"
+                >
+                <div class="absolute top-4 right-4 bg-brand-terracotta text-white px-3 py-1 text-xs font-extrabold rounded-full uppercase tracking-widest">
+                  ${r.category}
+                </div>
+              </div>
+            </div>
+
+            <!-- Meta Attributes -->
+            <div class="lg:col-span-6 space-y-4">
+              <span class="text-xs text-brand-sage uppercase font-bold tracking-widest"><i class="fa-solid fa-seedling"></i> Vegetarian Certified</span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-black text-brand-stone leading-tight">${r.title}</h1>
+              
+              <div class="flex items-center gap-2 text-sm text-stone-700 pb-2 border-b border-stone-200">
+                <span class="text-brand-crust font-bold text-base">★★★★★</span>
+                <span class="font-extrabold text-stone-900">${avgRating}</span>
+                <span class="text-stone-400">|</span>
+                <span class="text-xs text-stone-500">${r.reviews.length} community reviews</span>
+              </div>
+
+              <p class="text-stone-600 text-sm leading-relaxed">${r.description}</p>
+
+              <!-- Quick Meta Info Grid -->
+              <div class="grid grid-cols-4 gap-2 py-4 text-center bg-stone-100 rounded-xl">
+                <div>
+                  <p class="text-[10px] text-stone-400 uppercase font-bold">Prep Time</p>
+                  <p class="font-serif font-bold text-stone-800 text-sm">${r.prepTime} mins</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-stone-400 uppercase font-bold">Cook Time</p>
+                  <p class="font-serif font-bold text-stone-800 text-sm">${r.cookTime} mins</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-stone-400 uppercase font-bold">Total Time</p>
+                  <p class="font-serif font-bold text-stone-800 text-sm">${r.prepTime + r.cookTime} mins</p>
+                </div>
+                <div>
+                  <p class="text-[10px] text-stone-400 uppercase font-bold">Difficulty</p>
+                  <p class="font-serif font-bold text-brand-sage text-sm">${r.difficulty}</p>
+                </div>
+              </div>
+
+              <!-- Serving Portion Scaler -->
+              <div class="flex items-center justify-between p-4 bg-brand-mozzarella rounded-xl border border-stone-200 no-print">
+                <div>
+                  <p class="text-xs font-bold text-stone-700 uppercase">Adjust Servings / Portions:</p>
+                  <p class="text-[10px] text-stone-400">Dynamically scale ingredient amounts</p>
+                </div>
+                <div class="flex items-center gap-3">
+                  <button onclick="scaleServings(-1)" class="w-8 h-8 rounded-full bg-stone-200 text-stone-800 flex items-center justify-center font-bold hover:bg-stone-300">-</button>
+                  <span class="font-serif font-bold text-lg text-brand-stone">${r.servings * servingMultiplier} servings</span>
+                  <button onclick="scaleServings(1)" class="w-8 h-8 rounded-full bg-stone-200 text-stone-800 flex items-center justify-center font-bold hover:bg-stone-300">+</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Dual Column Layout for Ingredients and Directions -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-12 items-start">
+            
+            <!-- Left: Ingredients Checklist -->
+            <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-stone-200 space-y-4">
+              <h3 class="font-serif text-xl font-bold text-brand-stone pb-2 border-b border-stone-100 flex items-center gap-2">
+                🥗 Ingredients List
+              </h3>
+              
+              <ul class="space-y-3">
+                ${r.ingredients.map((ing, idx) => `
+                  <li class="flex items-start gap-2.5 text-sm">
+                    <input type="checkbox" id="ing-${idx}" class="mt-1 h-4 w-4 text-brand-terracotta border-stone-300 rounded accent-brand-terracotta cursor-pointer no-print">
+                    <label for="ing-${idx}" class="text-stone-700 cursor-pointer select-none">
+                      <strong class="text-brand-stone font-semibold">
+                        ${ing.qty ? (ing.qty * servingMultiplier).toFixed(0) : ''} ${ing.unit || ''}
+                      </strong>
+                      ${ing.name}
+                    </label>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <!-- Right: Instructions Steps -->
+            <div class="lg:col-span-7 bg-white p-6 rounded-2xl border border-stone-200 space-y-6">
+              <h3 class="font-serif text-xl font-bold text-brand-stone pb-2 border-b border-stone-100 flex items-center gap-2">
+                👩‍🍳 Preparation Steps
+              </h3>
+
+              <ol class="space-y-6">
+                ${r.steps.map((step, idx) => `
+                  <li class="flex gap-4">
+                    <div class="flex-shrink-0 w-8 h-8 rounded-full bg-brand-terracotta text-white font-serif font-bold text-sm flex items-center justify-center">
+                      ${idx + 1}
+                    </div>
+                    <p class="text-stone-700 text-sm leading-relaxed pt-1">
+                      ${step}
+                    </p>
+                  </li>
+                `).join('')}
+              </ol>
+            </div>
+
+          </div>
+
+          <!-- Review Panel -->
+          <div class="mt-12 bg-stone-100 rounded-2xl p-6 md:p-8 space-y-6 no-print">
+            <h3 class="font-serif text-xl font-bold text-stone-800">Community Reviews (${r.reviews.length})</h3>
+            
+            <!-- Comment Submission Form -->
+            <div class="bg-white rounded-xl p-5 border border-stone-200">
+              <h4 class="font-serif font-bold text-sm text-stone-700 mb-3 uppercase tracking-wider">Leave a Review:</h4>
+              <form onsubmit="handleReviewSubmit(event)" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label class="block text-[10px] font-extrabold text-stone-500 uppercase mb-1">Your Name</label>
+                    <input required id="rev-author" type="text" class="w-full px-3 py-2 text-sm bg-stone-50 border border-stone-200 focus:outline-none focus:ring-1 focus:ring-brand-terracotta rounded">
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-extrabold text-stone-500 uppercase mb-1">Star Rating (1-5)</label>
+                    <select required id="rev-rating" class="w-full px-3 py-2 text-sm bg-stone-50 border border-stone-200 focus:outline-none focus:ring-1 focus:ring-brand-terracotta rounded font-semibold text-brand-crust">
+                      <option value="5">★★★★★ (5 Stars)</option>
+                      <option value="4">★★★★☆ (4 Stars)</option>
+                      <option value="3">★★★☆☆ (3 Stars)</option>
+                      <option value="2">★★☆☆☆ (2 Stars)</option>
+                      <option value="1">★☆☆☆☆ (1 Star)</option>
+                    </select>
+                  </div>
+                </div>
+                <div>
+                  <label class="block text-[10px] font-extrabold text-stone-500 uppercase mb-1">Your Comment</label>
+                  <textarea required id="rev-comment" rows="2" class="w-full px-3 py-2 text-sm bg-stone-50 border border-stone-200 focus:outline-none focus:ring-1 focus:ring-brand-terracotta rounded" placeholder="How did your crust turn out?"></textarea>
+                </div>
+                <button type="submit" class="bg-brand-terracotta text-white font-bold px-4 py-2 rounded text-xs">Submit Review</button>
+              </form>
+            </div>
+
+            <!-- Reviews Stream -->
+            <div class="space-y-4">
+              ${r.reviews.length === 0 ? `
+                <p class="text-sm text-stone-500 italic">No reviews yet. Be the first to rate Mom's recipe!</p>
+              ` : r.reviews.map(rev => `
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-stone-100">
+                  <div class="flex justify-between items-center mb-1">
+                    <span class="font-bold text-sm text-stone-800">${rev.author}</span>
+                    <span class="text-brand-crust text-xs font-bold">${'★'.repeat(rev.rating)}${'☆'.repeat(5-rev.rating)}</span>
+                  </div>
+                  <p class="text-xs text-stone-400 mb-2">${rev.date}</p>
+                  <p class="text-stone-600 text-xs">${rev.comment}</p>
+                </div>
+              `).join('')}
+            </div>
+
+          </div>
+
+        </div>
+      `;
+    }
+
+    function scaleServings(direction) {
+      if (!currentActiveRecipe) return;
+      if (direction === -1 && servingMultiplier > 1) {
+        servingMultiplier--;
+      } else if (direction === 1) {
+        servingMultiplier++;
+      }
+      renderActiveRecipeDetail();
+    }
+
+    function printRecipe() {
+      window.print();
+    }
+
+    async function toggleCookMode(activate) {
+      activeCookMode = activate;
+      const banner = document.getElementById('cook-mode-panel');
+      
+      if (activate) {
+        banner.classList.remove('hidden');
+        showToast("Cook Mode Activated! Device will stay awake.");
+        
+        try {
+          if ('wakeLock' in navigator) {
+            wakeLock = await navigator.wakeLock.request('screen');
+          }
+        } catch (err) {
+          console.log("WakeLock API not supported.", err);
+        }
+      } else {
+        banner.classList.add('hidden');
+        showToast("Cook Mode Terminated.");
+        if (wakeLock !== null) {
+          wakeLock.release();
+          wakeLock = null;
+        }
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // DOUGH BAKER'S FORMULA CALCULATOR
+    // -------------------------------------------------------------------------
+    function openDoughCalculator() {
+      document.getElementById('dough-calc-modal').classList.remove('hidden');
+      calculateDough();
+    }
+
+    function closeDoughCalculator() {
+      document.getElementById('dough-calc-modal').classList.add('hidden');
+    }
+
+    function calculateDough() {
+      const balls = parseInt(document.getElementById('calc-balls').value);
+      const weight = parseInt(document.getElementById('calc-weight').value);
+      const hydration = parseInt(document.getElementById('calc-hydration').value);
+
+      document.getElementById('val-balls').textContent = balls;
+      document.getElementById('val-weight').textContent = `${weight}g`;
+      document.getElementById('val-hydration').textContent = `${hydration}%`;
+
+      const totalWeightNeeded = balls * weight;
+      const totalPercentageParts = 100 + hydration + 2.5 + 1;
+      const flourInGrams = (totalWeightNeeded / totalPercentageParts) * 100;
+      
+      const waterInGrams = flourInGrams * (hydration / 100);
+      const saltInGrams = flourInGrams * 0.025;
+      const yeastInGrams = flourInGrams * 0.01;
+
+      document.getElementById('calc-res-flour').textContent = `${flourInGrams.toFixed(0)} grams`;
+      document.getElementById('calc-res-water').textContent = `${waterInGrams.toFixed(0)} ml / grams`;
+      document.getElementById('calc-res-salt').textContent = `${saltInGrams.toFixed(1)} grams`;
+      document.getElementById('calc-res-yeast').textContent = `${yeastInGrams.toFixed(1)} grams`;
+    }
+
+    // -------------------------------------------------------------------------
+    // USER FEEDBACK WIDGETS
+    // -------------------------------------------------------------------------
+    function showToast(message) {
+      const toast = document.getElementById('toast-notification');
+      document.getElementById('toast-message').textContent = message;
+      
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    function handleReviewSubmit(e) {
+      e.preventDefault();
+      
+      const author = document.getElementById('rev-author').value;
+      const rating = parseInt(document.getElementById('rev-rating').value);
+      const comment = document.getElementById('rev-comment').value;
+
+      if (!author || !comment) return;
+
+      const dateStr = new Date().toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      currentActiveRecipe.reviews.unshift({
+        author,
+        rating,
+        comment,
+        date: dateStr
+      });
+
+      renderActiveRecipeDetail();
+      showToast("Thank you! Review published.");
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      showToast("Message Transmitted! Mom will review and respond shortly.");
+      e.target.reset();
+      setTimeout(() => {
+        navigateTo('home');
+      }, 1000);
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      showToast("Welcome! Check your email inbox this Sunday.");
+      e.target.reset();
+    }
+
+    // -------------------------------------------------------------------------
+    // WINDOW ONLOAD INITIALIZATION
+    // -------------------------------------------------------------------------
+    window.onload = function () {
+      renderRecipes('all');
+      setupPantrySelector();
+      initHeroSlider();
+    };
+  </script>
+</body>
+</html>
